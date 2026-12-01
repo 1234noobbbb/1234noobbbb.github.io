@@ -21,11 +21,12 @@
     .bg-blur { position: fixed; inset: 0; background: url('photo1.png') center/cover; opacity: 0.14; filter: blur(22px); z-index: -1; pointer-events: none; animation: bgDrift 18s ease-in-out infinite; }
     #entry-screen { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: opacity 0.8s, transform 0.8s, visibility 0.8s; }
     #entry-screen.hidden { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
-    .entry-center { position: relative; margin: auto; width: 300px; height: 300px; border-radius: 50%; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.4s, border-color 0.4s; }
+    .entry-center { position: relative; margin: auto; width: 300px; height: 300px; border-radius: 50%; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.4s, border-color 0.4s; z-index: 101; }
     .entry-center::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px dashed var(--line); animation: spinSlow 28s linear infinite; pointer-events: none; }
     .entry-center::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); opacity: 0.4; animation: pulseRing 3s ease-in-out infinite; pointer-events: none; }
     .entry-center:hover { transform: scale(1.05); border-color: var(--text); }
-    .entry-center h2 { font-weight: 400; font-size: 26px; margin-bottom: 10px; }
+    .entry-center h2 { font-weight: 400; font-size: 26px; margin-bottom: 10px; pointer-events: none; }
+    .entry-center span { pointer-events: none; }
     header, footer { position: fixed; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
     header { top: 26px; }
     footer { bottom: 26px; }
@@ -85,7 +86,7 @@
 
   <div id="entry-screen">
     <div style="display:flex; justify-content:space-between;"><span class="mono">+ 1234NOOBBBB_</span><span class="mono">VOL.01 — 2026 +</span></div>
-    <div class="entry-center" id="enter-btn" onclick="enterSite()">
+    <div class="entry-center" id="enter-btn">
       <h2>click to enter</h2>
       <span class="mono" style="color:var(--muted);">a quiet little world</span>
       <span class="mono" style="color:var(--muted); margin-top:6px; font-size:10px;">♪ yoshi's island - flower garden</span>
@@ -97,8 +98,8 @@
     <div class="header-left"><span class="mono" style="font-weight:600;">1234NOOBBBB_</span><div class="line-sep"></div><span class="mono" style="color:var(--muted);">PORTFOLIO — VOL.01</span></div>
     <div class="header-right">
       <span class="mono" id="clock">HKG 00:00:00</span>
-      <button class="pill-btn mono" id="music-btn" onclick="toggleMusic()">♪ MUSIC: READY</button>
-      <button class="pill-btn mono" onclick="toggleTheme()">◐</button>
+      <button class="pill-btn mono" id="music-btn">♪ MUSIC: READY</button>
+      <button class="pill-btn mono" id="theme-btn">◐</button>
     </div>
   </header>
 
