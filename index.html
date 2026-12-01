@@ -6,43 +6,29 @@
   <title>1234NOOBBBB_ — PORTFOLIO VOL.01</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root { --bg: rgba(244,243,239,0.52); --text: #1c1c1c; --muted: #4a4946; --accent: #d99b9b; --line: rgba(28,28,28,0.22); --card: rgba(255,255,255,0.85); }
-    #th:checked ~ .app { --bg: rgba(17,17,18,0.62); --text: #f0f0f0; --muted: #bbb; --accent: #e0a8a8; --line: rgba(255,255,255,0.22); --card: rgba(25,25,28,0.88); }
+    :root { --bg: rgba(244,243,239,0.52); --text: #1c1c1c; --muted: #4a4946; --accent: #d99b9b; --line: rgba(28,28,28,0.25); --card: rgba(255,255,255,0.88); }
+    body.dark { --bg: rgba(17,17,18,0.62); --text: #f0f0f0; --muted: #bbb; --accent: #e0a8a8; --line: rgba(255,255,255,0.25); --card: rgba(25,25,28,0.88); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; height: 100vh; width: 100vw; overflow: hidden; background: #111 url('photo2.gif') center/cover no-repeat fixed; user-select: none; }
-    input { display: none; }
-    .app { background: var(--bg); color: var(--text); height: 100vh; width: 100vw; position: relative; transition: 0.4s; }
+    body { font-family: 'Inter', sans-serif; height: 100vh; width: 100vw; overflow: hidden; background: #111 url('photo2.gif') center/cover no-repeat fixed; color: var(--text); user-select: none; }
+    .app { background: var(--bg); height: 100vh; width: 100vw; position: relative; transition: 0.4s; }
     .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes float { 50% { transform: translateY(-10px); } }
-    @keyframes pulse { 50% { transform: scale(1.06); opacity: 1; } }
 
-    /* 入場畫面（半透明，透出背景 GIF） */
-    .entry { position: fixed; inset: 0; background: var(--bg); backdrop-filter: blur(3px); z-index: 50; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: 0.7s; }
-    #en:checked ~ .app .entry { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
+    .entry { position: fixed; inset: 0; background: var(--bg); backdrop-filter: blur(3px); z-index: 50; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: 0.6s; }
+    .entry.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .row { display: flex; justify-content: space-between; align-items: center; }
-    .enter-btn { margin: auto; width: 290px; height: 290px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: 0.35s; }
-    .enter-btn::before { content: ""; position: absolute; inset: -15px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 26s linear infinite; pointer-events: none; }
-    .enter-btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); opacity: 0.5; animation: pulse 3s ease-in-out infinite; pointer-events: none; }
-    .enter-btn:hover { transform: scale(1.05); border-color: var(--text); }
+    .enter-btn { margin: auto; width: 280px; height: 280px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: 0.3s; }
+    .enter-btn::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 25s linear infinite; pointer-events: none; }
+    .enter-btn:hover { transform: scale(1.05); }
     .enter-btn h2 { font-weight: 400; font-size: 26px; margin-bottom: 8px; }
 
-    /* 頂部與底部導覽列 */
     .top, .bot { position: fixed; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
     .top { top: 24px; }
     .bot { bottom: 24px; }
-    .pill { background: var(--card); border: 1px solid var(--line); color: var(--text); padding: 5px 14px; border-radius: 99px; cursor: pointer; transition: 0.2s; }
-    .pill:hover { border-color: var(--text); }
+    .pill { background: var(--card); border: 1px solid var(--line); color: var(--text); padding: 5px 14px; border-radius: 99px; cursor: pointer; }
 
-    /* 6 頁橫向滑動軌道 */
-    .track { display: flex; width: 600vw; height: 100vh; transition: transform 0.75s cubic-bezier(0.22,1,0.36,1); }
-    #p1:checked ~ .app .track { transform: translateX(0); }
-    #p2:checked ~ .app .track { transform: translateX(-100vw); }
-    #p3:checked ~ .app .track { transform: translateX(-200vw); }
-    #p4:checked ~ .app .track { transform: translateX(-300vw); }
-    #p5:checked ~ .app .track { transform: translateX(-400vw); }
-    #p6:checked ~ .app .track { transform: translateX(-500vw); }
-
+    .track { display: flex; width: 600vw; height: 100vh; transition: transform 0.7s cubic-bezier(0.22,1,0.36,1); }
     .slide { width: 100vw; height: 100vh; padding: 80px 10vw; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .grid { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1100px; gap: 40px; }
     .title { font-size: clamp(50px, 7.5vw, 104px); font-weight: 600; line-height: 1; margin: 12px 0 24px; letter-spacing: -0.04em; }
@@ -50,13 +36,11 @@
     .muted { color: var(--muted); }
     .meta { display: flex; gap: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
 
-    /* 圓形頭像 (photo1.png) */
     .orbit { width: 320px; height: 320px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; animation: float 5s ease-in-out infinite; background: rgba(255,255,255,0.2); }
     .orbit::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 30s linear infinite; pointer-events: none; }
     .avatar { width: 250px; height: 250px; border-radius: 50%; border: 3px solid var(--card); background: var(--card) url('photo1.png') center/cover no-repeat; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
     .cap { position: absolute; bottom: -24px; right: 10px; color: var(--muted); }
 
-    /* 卡片與內容 */
     .box { background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 12px; padding: 28px; width: 100%; max-width: 720px; }
     .head { display: flex; justify-content: space-between; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--line); color: var(--muted); }
     .box p { font-size: 17px; line-height: 2; }
@@ -66,13 +50,9 @@
     .item { display: flex; justify-content: space-between; align-items: center; padding: 18px 8px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; cursor: pointer; }
     .item:first-of-type { border-top: 1px solid var(--line); }
 
-    /* 底部進度條與按鈕 */
     .dots { display: flex; gap: 8px; }
     .dot { width: 18px; height: 4px; background: var(--line); cursor: pointer; transition: 0.3s; }
-    #p1:checked ~ .app .d1, #p2:checked ~ .app .d2, #p3:checked ~ .app .d3, #p4:checked ~ .app .d4, #p5:checked ~ .app .d5, #p6:checked ~ .app .d6 { width: 32px; background: var(--text); }
-    .num, .nav { display: none; gap: 8px; }
-    #p1:checked ~ .app .n1, #p2:checked ~ .app .n2, #p3:checked ~ .app .n3, #p4:checked ~ .app .n4, #p5:checked ~ .app .n5, #p6:checked ~ .app .n6 { display: inline; }
-    #p1:checked ~ .app .g1, #p2:checked ~ .app .g2, #p3:checked ~ .app .g3, #p4:checked ~ .app .g4, #p5:checked ~ .app .g5, #p6:checked ~ .app .g6 { display: flex; }
+    .dot.active { width: 32px; background: var(--text); }
 
     @media (max-width: 860px) {
       .grid, .cols { flex-direction: column; grid-template-columns: 1fr; }
@@ -82,52 +62,48 @@
   </style>
 </head>
 <body>
-  <input type="checkbox" id="en">
-  <input type="checkbox" id="th">
-  <input type="radio" name="p" id="p1" checked>
-  <input type="radio" name="p" id="p2">
-  <input type="radio" name="p" id="p3">
-  <input type="radio" name="p" id="p4">
-  <input type="radio" name="p" id="p5">
-  <input type="radio" name="p" id="p6">
+  <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
 
-  <div class="app">
-    <div class="entry">
-      <div class="row mono"><span>1234NOOBBBB_</span><span>SECURITY VERIFIED</span></div>
-      <label for="en" class="enter-btn"><h2>ENTER</h2><span class="mono">CLICK TO INITIALIZE</span></label>
-      <div class="row mono"><span>PORTFOLIO VOL.01</span><span>[ 00 / 06 ]</span></div>
-    </div>
+  <section class="app">
+    <section class="entry" id="entry">
+      <p class="row mono"><span>1234NOOBBBB_</span><span>GITHUB PAGES READY</span></p>
+      <button type="button" class="enter-btn" id="enterBtn"><h2>ENTER</h2><span class="mono">CLICK TO INITIALIZE</span></button>
+      <p class="row mono"><span>PORTFOLIO VOL.01</span><span>[ 00 / 06 ]</span></p>
+    </section>
 
-    <div class="top">
+    <section class="top">
       <span class="mono"><strong>1234NOOBBBB_</strong> — VOL.01</span>
-      <label for="th" class="pill mono">DARK / LIGHT</label>
-    </div>
+      <p style="display:flex;gap:8px;">
+        <button type="button" class="pill mono" id="musicBtn">MUSIC: OFF</button>
+        <button type="button" class="pill mono" id="themeBtn">DARK / LIGHT</button>
+      </p>
+    </section>
 
-    <div class="track">
+    <section class="track" id="track">
       <section class="slide">
-        <div class="grid">
-          <div>
+        <section class="grid">
+          <section>
             <p class="mono muted">CREATIVE DEVELOPER & DESIGNER</p>
             <h1 class="title">1234<br>NOOB<span class="accent">BBB_</span></h1>
-            <div class="meta">
+            <section class="meta">
               <p><span class="mono muted">HOSTED ON</span><br><span class="mono">GITHUB PAGES</span></p>
               <p><span class="mono muted">NAVIGATION</span><br><span class="mono">CLICK NEXT BELOW →</span></p>
-            </div>
-          </div>
-          <div class="orbit">
-            <div class="avatar"></div>
+            </section>
+          </section>
+          <section class="orbit">
+            <p class="avatar"></p>
             <span class="mono cap">FIG. 01 — AVATAR</span>
-          </div>
-        </div>
+          </section>
+        </section>
       </section>
 
       <section class="slide">
-        <div class="box">
-          <div class="head mono"><span>README.MD</span><span>ABOUT ME</span></div>
+        <section class="box">
+          <p class="head mono"><span>README.MD</span><span>ABOUT ME</span></p>
           <p>你好，我是 <strong>1234NOOBBBB_</strong>。</p>
           <p>喜歡玩遊戲和寫程式，專注於網頁前端設計、Discord 機器人開發以及 Roblox 創作。</p>
           <p>相信「少即是多」，用乾淨俐落的程式碼打造有趣的互動體驗。</p>
-        </div>
+        </section>
       </section>
 
       <section class="slide dark-bg">
@@ -137,24 +113,48 @@
       </section>
 
       <section class="slide">
-        <div class="cols">
-          <div class="box">
-            <div class="head mono"><span>PROFILE.JSON</span><span>SKILLS</span></div>
+        <section class="cols">
+          <section class="box">
+            <p class="head mono"><span>PROFILE.JSON</span><span>SKILLS</span></p>
             <pre>{
   "alias": "1234NOOBBBB_",
   "discord": "carson212120",
   "stack": ["HTML/CSS", "Discord.js", "Roblox Studio"]
 }</pre>
-          </div>
-          <div class="box">
-            <div class="head mono"><span>SYSTEM_LOG.TXT</span><span>STATUS</span></div>
+          </section>
+          <section class="box">
+            <p class="head mono"><span>SYSTEM_LOG.TXT</span><span>STATUS</span></p>
             <pre class="muted">> Initializing NOOB-OS v1.0...
 > Loading modules: [UI, MOTION, GITHUB]
 > Ready for next project.</pre>
-          </div>
-        </div>
+          </section>
+        </section>
       </section>
 
       <section class="slide">
-        <div class="box">
-          <div class="head mono"><span>SELECTED_PROJECTS</span><span>03 ITEMS</span></div>
+        <section class="box">
+          <p class="head mono"><span>SELECTED_PROJECTS</span><span>03 ITEMS</span></p>
+          <a class="item" href="https://github.com" target="_blank"><span><strong>01. Portfolio Vol.01</strong><br><span class="mono muted">GITHUB PAGES</span></span><span class="mono">GITHUB ↗</span></a>
+          <p class="item"><span><strong>02. Discord Moderation Bot</strong><br><span class="mono muted">DISCORD.JS</span></span><span class="mono">2026</span></p>
+          <p class="item"><span><strong>03. Roblox Game Mechanics</strong><br><span class="mono muted">LUA SCRIPTING</span></span><span class="mono">2026</span></p>
+        </section>
+      </section>
+
+      <section class="slide">
+        <section class="grid">
+          <section>
+            <p class="mono accent">GET IN TOUCH</p>
+            <h2 style="font-size:clamp(36px,5vw,60px);margin:12px 0;">LET'S BUILD<br>TOGETHER.</h2>
+            <p class="muted">歡迎到我的 GitHub 看看更多專案，或是透過 Discord 和我交流。</p>
+          </section>
+          <section class="box" style="max-width:480px;">
+            <a class="item" href="https://github.com" target="_blank"><span class="mono muted">GITHUB</span><span class="mono">@1234noobbbb ↗</span></a>
+            <p class="item"><span class="mono muted">DISCORD</span><span class="mono">carson212120</span></p>
+            <p class="item" id="topBtn"><span class="mono muted">NAVIGATION</span><span class="mono accent">BACK TO TOP ↺</span></p>
+          </section>
+        </section>
+      </section>
+    </section>
+
+    <section class="bot">
+      <span class="mono" id="num">01 / 06</span>
