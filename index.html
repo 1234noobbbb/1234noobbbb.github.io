@@ -9,27 +9,31 @@
   <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root { --bg: #f4f3ef; --text: #1c1c1c; --muted: #7a7974; --accent: #d99b9b; --line: rgba(28,28,28,0.14); --card: rgba(255,255,255,0.68); }
-    body.dark-mode { --bg: #111112; --text: #f0f0f0; --muted: #888; --accent: #e0a8a8; --line: rgba(255,255,255,0.14); --card: rgba(25,25,28,0.78); }
+    
+    /* 純 CSS 深色模式變數切換 */
+    #theme-check:checked ~ .app-shell { --bg: #111112; --text: #f0f0f0; --muted: #888; --accent: #e0a8a8; --line: rgba(255,255,255,0.14); --card: rgba(25,25,28,0.78); }
+    
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow: hidden; height: 100vh; width: 100vw; transition: background 0.5s, color 0.5s; user-select: none; }
+    body { font-family: 'Inter', sans-serif; overflow: hidden; height: 100vh; width: 100vw; user-select: none; }
+    .app-shell { background: var(--bg); color: var(--text); height: 100vh; width: 100vw; transition: background 0.5s, color 0.5s; position: relative; }
     .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+    
+    /* 隱藏所有原生控制 input */
+    input.state-ctrl { display: none; }
+
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
     @keyframes pulseRing { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.06); opacity: 1; } }
     @keyframes bgDrift { 0%, 100% { transform: scale(1.08); } 50% { transform: scale(1.14) translate(-1.5%, -1%); } }
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     .cursor-blink { display: inline-block; animation: blink 1s infinite; color: var(--accent); }
-    .bg-blur { position: fixed; inset: 0; background: url('photo1.png') center/cover; opacity: 0.14; filter: blur(22px); z-index: -1; pointer-events: none; animation: bgDrift 18s ease-in-out infinite; }
+    .bg-blur { position: fixed; inset: 0; background: url('photo1.png?v=2') center/cover; opacity: 0.14; filter: blur(22px); z-index: 0; pointer-events: none; animation: bgDrift 18s ease-in-out infinite; }
 
-    /* 純 CSS 開關控制入場畫面（永遠唔會失效） */
-    #enter-toggle { display: none; }
+    /* 入場畫面開關 */
     #entry-screen { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: opacity 0.8s, transform 0.8s, visibility 0.8s; }
-    #enter-toggle:checked ~ #entry-screen { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
+    #enter-toggle:checked ~ .app-shell #entry-screen { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
 
-    /* 當進入後自動啟動第一頁動畫 */
-    #enter-toggle:checked ~ .slides-wrapper section.slide[data-index="0"] .anim-item { opacity: 1; transform: translateY(0); }
-
-    .entry-center { position: relative; margin: auto; width: 300px; height: 300px; border-radius: 50%; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.4s, border-color 0.4s; z-index: 999; }
+    .entry-center { position: relative; margin: auto; width: 300px; height: 300px; border-radius: 50%; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.4s, border-color 0.4s; z-index: 101; }
     .entry-center::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px dashed var(--line); animation: spinSlow 28s linear infinite; pointer-events: none; }
     .entry-center::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); opacity: 0.4; animation: pulseRing 3s ease-in-out infinite; pointer-events: none; }
     .entry-center:hover { transform: scale(1.05); border-color: var(--text); }
@@ -41,16 +45,61 @@
     footer { bottom: 26px; }
     .header-left, .header-right { display: flex; align-items: center; gap: 14px; }
     .line-sep { width: 32px; height: 1px; background: var(--line); }
-    .pill-btn { background: none; border: 1px solid var(--line); color: var(--text); padding: 4px 12px; border-radius: 99px; cursor: pointer; font-size: 11px; transition: 0.2s; }
+    .pill-btn { background: none; border: 1px solid var(--line); color: var(--text); padding: 4px 12px; border-radius: 99px; cursor: pointer; font-size: 11px; transition: 0.2s; display: inline-block; }
     .pill-btn:hover { border-color: var(--text); transform: translateY(-1px); }
-    .slides-wrapper { display: flex; width: 600vw; height: 100vh; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* 純 CSS 橫向滑動軌道 */
+    .slides-wrapper { display: flex; width: 600vw; height: 100vh; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); position: relative; z-index: 1; }
+    #s1:checked ~ .app-shell .slides-wrapper { transform: translateX(0vw); }
+    #s2:checked ~ .app-shell .slides-wrapper { transform: translateX(-100vw); }
+    #s3:checked ~ .app-shell .slides-wrapper { transform: translateX(-200vw); }
+    #s4:checked ~ .app-shell .slides-wrapper { transform: translateX(-300vw); }
+    #s5:checked ~ .app-shell .slides-wrapper { transform: translateX(-400vw); }
+    #s6:checked ~ .app-shell .slides-wrapper { transform: translateX(-500vw); }
+
+    /* 純 CSS 進場動畫觸發 */
     section.slide { width: 100vw; height: 100vh; padding: 90px 10vw; display: flex; align-items: center; justify-content: center; position: relative; }
     .anim-item { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
-    section.slide.active-slide .anim-item { opacity: 1; transform: translateY(0); }
+    #enter-toggle:checked ~ #s1:checked ~ .app-shell .slide[data-index="0"] .anim-item,
+    #s2:checked ~ .app-shell .slide[data-index="1"] .anim-item,
+    #s3:checked ~ .app-shell .slide[data-index="2"] .anim-item,
+    #s4:checked ~ .app-shell .slide[data-index="3"] .anim-item,
+    #s5:checked ~ .app-shell .slide[data-index="4"] .anim-item,
+    #s6:checked ~ .app-shell .slide[data-index="5"] .anim-item { opacity: 1; transform: translateY(0); }
+
     .delay-1 { transition-delay: 0.1s; }
     .delay-2 { transition-delay: 0.22s; }
     .delay-3 { transition-delay: 0.34s; }
     .delay-4 { transition-delay: 0.46s; }
+
+    /* 純 CSS 底部指示點與頁碼高亮 */
+    .dots { display: flex; gap: 8px; }
+    .dot { width: 18px; height: 4px; background: var(--line); cursor: pointer; transition: 0.35s; display: inline-block; }
+    #s1:checked ~ .app-shell .dot[for="s1"],
+    #s2:checked ~ .app-shell .dot[for="s2"],
+    #s3:checked ~ .app-shell .dot[for="s3"],
+    #s4:checked ~ .app-shell .dot[for="s4"],
+    #s5:checked ~ .app-shell .dot[for="s5"],
+    #s6:checked ~ .app-shell .dot[for="s6"] { width: 32px; background: var(--text); }
+
+    /* 純 CSS 頁碼顯示 */
+    .page-num { display: none; }
+    #s1:checked ~ .app-shell .num-1,
+    #s2:checked ~ .app-shell .num-2,
+    #s3:checked ~ .app-shell .num-3,
+    #s4:checked ~ .app-shell .num-4,
+    #s5:checked ~ .app-shell .num-5,
+    #s6:checked ~ .app-shell .num-6 { display: inline; }
+
+    /* 純 CSS PREV / NEXT 動態按鈕切換 */
+    .nav-group { display: none; gap: 8px; }
+    #s1:checked ~ .app-shell .nav-1,
+    #s2:checked ~ .app-shell .nav-2,
+    #s3:checked ~ .app-shell .nav-3,
+    #s4:checked ~ .app-shell .nav-4,
+    #s5:checked ~ .app-shell .nav-5,
+    #s6:checked ~ .app-shell .nav-6 { display: flex; }
+
     .circle-orbit { width: 330px; height: 330px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; animation: floatSoft 5s ease-in-out infinite; }
     .circle-orbit::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed var(--line); animation: spinSlow 35s linear infinite; pointer-events: none; }
     .circle-inner { width: 245px; height: 245px; border-radius: 50%; border: 1px solid var(--line); padding: 10px; background: var(--card); transition: transform 0.4s; }
@@ -69,66 +118,15 @@
     .interval-slide { background: #0e0e10; color: #f4f3ef; flex-direction: column; text-align: center; }
     .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 1050px; }
     pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; overflow-x: auto; max-height: 220px; }
-    .terminal-input-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
-    .terminal-input-row input { background: transparent; border: none; outline: none; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 12px; width: 100%; }
     .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .tag { padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: 12px; transition: 0.2s; }
     .tag:hover { transform: translateY(-2px); background: var(--accent); color: #fff; border-color: var(--accent); }
     .contact-card { width: 100%; max-width: 520px; }
     .contact-item { display: flex; justify-content: space-between; align-items: center; padding: 20px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; transition: 0.25s; text-decoration: none; color: inherit; }
     .contact-item:hover { background: var(--card); padding-left: 18px; }
-    .dots { display: flex; gap: 8px; }
-    .dot { width: 18px; height: 3px; background: var(--line); cursor: pointer; transition: 0.35s; }
-    .dot.active { width: 32px; background: var(--text); }
     @media (max-width: 860px) {
       .hero-grid, .code-grid, .contact-grid { flex-direction: column; grid-template-columns: 1fr; }
       .circle-orbit { width: 220px; height: 220px; }
       .circle-inner { width: 165px; height: 165px; }
       section.slide { padding: 80px 24px; }
     }
-  </style>
-</head>
-<body>
-  <div class="bg-blur"></div>
-
-  <!-- 原生 Checkbox 開關 -->
-  <input type="checkbox" id="enter-toggle" onchange="onEnterChecked()">
-
-  <!-- 1. 入場畫面 (使用 label 綁定 checkbox，撳落去即刻消失) -->
-  <div id="entry-screen">
-    <div style="display: flex; justify-content: space-between;" class="mono">
-      <span>1234NOOBBBB_</span>
-      <span>GITHUB PAGES READY</span>
-    </div>
-
-    <label for="enter-toggle" class="entry-center" id="enter-btn">
-      <h2>ENTER</h2>
-      <span class="mono">CLICK TO INITIALIZE</span>
-    </label>
-
-    <div style="display: flex; justify-content: space-between;" class="mono">
-      <span>PORTFOLIO VOL.01</span>
-      <span>[ 00 / 06 ]</span>
-    </div>
-  </div>
-
-  <!-- 2. 頂部導覽列 -->
-  <header>
-    <div class="header-left">
-      <span class="mono" style="font-weight: 500;">1234NOOBBBB_</span>
-      <div class="line-sep"></div>
-      <span class="mono" style="color: var(--muted);">VOL.01</span>
-    </div>
-    <div class="header-right">
-      <button type="button" class="pill-btn mono" id="theme-toggle" onclick="toggleTheme()">DARK MODE</button>
-    </div>
-  </header>
-
-  <!-- 3. 六個橫向滑動分頁 -->
-  <main class="slides-wrapper" id="slides-wrapper">
-    <!-- Slide 01: Hero -->
-    <section class="slide" data-index="0">
-      <div class="hero-grid">
-        <div>
-          <div class="mono anim-item delay-1" style="color: var(--muted);">CREATIVE DEVELOPER & DESIGNER</div>
-          <h1 class="hero-title anim-item delay-2">1234<br>NOOB<span>BBB_</span></h1>
