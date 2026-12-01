@@ -4,22 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>1234NOOBBBB_ — PORTFOLIO VOL.01</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: rgba(244,243,239,0.68); --text: #1c1c1c; --muted: #6e6d68; --accent: #d99b9b; --line: rgba(28,28,28,0.16); --card: rgba(255,255,255,0.82); }
-    body.dark { --bg: rgba(16,16,18,0.74); --text: #f0f0f0; --muted: #999; --accent: #e0a8a8; --line: rgba(255,255,255,0.16); --card: rgba(24,24,27,0.86); }
+    :root { --bg: rgba(244,243,239,0.72); --text: #1c1c1c; --muted: #7a7974; --accent: #d99b9b; --line: rgba(28,28,28,0.14); --card: rgba(255,255,255,0.82); }
+    body.dark { --bg: rgba(16,16,18,0.78); --text: #f0f0f0; --muted: #8e8e93; --accent: #e0a8a8; --line: rgba(255,255,255,0.14); --card: rgba(24,24,27,0.85); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', sans-serif; height: 100vh; width: 100vw; overflow: hidden; background: #111 url('photo2.gif') center/cover no-repeat fixed; color: var(--text); user-select: none; }
-    .app { background: var(--bg); height: 100vh; width: 100vw; position: relative; transition: background 0.4s, color 0.4s; }
+    .app { background: var(--bg); height: 100vh; width: 100vw; position: relative; transition: background 0.45s, color 0.45s; }
     .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes float { 50% { transform: translateY(-10px); } }
     @keyframes pulse { 50% { transform: scale(1.05); opacity: 0.9; } }
     @keyframes blink { 50% { opacity: 0; } }
-    .cursor { display: inline-block; animation: blink 1s infinite; color: var(--accent); }
+    .block-cursor { display: inline-block; width: 7px; height: 14px; background: var(--text); vertical-align: middle; margin-left: 4px; animation: blink 1s infinite; }
 
     /* 入場畫面 */
-    .entry { position: fixed; inset: 0; background: var(--bg); backdrop-filter: blur(4px); z-index: 60; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .entry { position: fixed; inset: 0; background: var(--bg); backdrop-filter: blur(6px); z-index: 60; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: 0.75s cubic-bezier(0.22,1,0.36,1); }
     .entry.hide { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
     .row { display: flex; justify-content: space-between; align-items: center; }
     .enter-btn { margin: auto; width: 290px; height: 290px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); backdrop-filter: blur(10px); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: 0.35s; }
@@ -33,55 +35,62 @@
     .top { top: 24px; }
     .bot { bottom: 24px; }
     .sep { display: inline-block; width: 28px; height: 1px; background: var(--line); margin: 0 10px; vertical-align: middle; }
-    .pill { background: var(--card); backdrop-filter: blur(8px); border: 1px solid var(--line); color: var(--text); padding: 5px 12px; border-radius: 99px; cursor: pointer; transition: 0.2s; }
+    .pill { background: var(--card); backdrop-filter: blur(8px); border: 1px solid var(--line); color: var(--text); padding: 4px 12px; border-radius: 99px; cursor: pointer; transition: 0.2s; }
     .pill:hover { border-color: var(--text); transform: translateY(-1px); }
 
     /* 6 頁橫向軌道與進場動畫 */
     .track { display: flex; width: 600vw; height: 100vh; transition: transform 0.75s cubic-bezier(0.22,1,0.36,1); }
-    .slide { width: 100vw; height: 100vh; padding: 80px 8vw; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .anim { opacity: 0; transform: translateY(20px); transition: 0.65s ease; }
+    .slide { width: 100vw; height: 100vh; padding: 78px 8vw; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .anim { opacity: 0; transform: translateY(18px); transition: 0.65s ease; }
     .slide.active .anim { opacity: 1; transform: translateY(0); }
     .d1 { transition-delay: 0.08s; } .d2 { transition-delay: 0.18s; } .d3 { transition-delay: 0.28s; }
 
     /* 版面與文字 */
     .grid { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1120px; gap: 40px; }
-    .title { font-size: clamp(48px, 7vw, 98px); font-weight: 500; line-height: 0.98; margin: 12px 0 20px; letter-spacing: -0.04em; }
-    .sub-title { font-size: clamp(32px, 4.5vw, 56px); font-weight: 400; letter-spacing: -0.03em; margin: 6px 0 22px; }
+    .title { font-size: clamp(52px, 7.5vw, 106px); font-weight: 500; line-height: 0.98; margin: 14px 0 24px; letter-spacing: -0.04em; }
+    .sub-title { font-size: clamp(32px, 4.5vw, 54px); font-weight: 500; letter-spacing: -0.03em; margin: 6px 0 20px; }
+    .sub-title light { font-weight: 300; color: var(--muted); }
     .accent { color: var(--accent); }
     .muted { color: var(--muted); }
-    .bio-list p { font-size: 16px; line-height: 1.9; color: var(--text); }
-    .meta { display: flex; gap: 40px; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .meta { display: flex; gap: 40px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
 
-    /* 圓形頭像 (photo1.png) */
-    .orbit { width: 320px; height: 320px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; animation: float 5s ease-in-out infinite; background: rgba(255,255,255,0.18); backdrop-filter: blur(4px); }
+    /* 第 1 頁圓形頭像 (photo1.png) */
+    .orbit { width: 325px; height: 325px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; animation: float 5s ease-in-out infinite; background: rgba(255,255,255,0.16); backdrop-filter: blur(4px); }
     .orbit::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 32s linear infinite; pointer-events: none; }
-    .avatar { width: 250px; height: 250px; border-radius: 50%; border: 3px solid var(--card); background: var(--card) url('photo1.png') center/cover no-repeat; box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+    .avatar { width: 252px; height: 252px; border-radius: 50%; border: 3px solid var(--card); background: var(--card) url('photo1.png') center/cover no-repeat; box-shadow: 0 12px 30px rgba(0,0,0,0.14); }
     .cap { position: absolute; bottom: -24px; right: 10px; color: var(--muted); }
 
-    /* 卡片與第 3 頁 Code / ZSH 雙欄設計 */
-    .box { background: var(--card); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; width: 100%; max-width: 740px; transition: 0.3s; }
+    /* 第 2 頁 README.TXT 卡片樣式（還原截圖設計） */
+    .readme-wrap { width: 100%; max-width: 680px; }
+    .box { background: var(--card); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; width: 100%; transition: 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
     .box:hover { border-color: var(--accent); }
-    .head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .readme-body { font-family: 'JetBrains Mono', 'Inter', monospace; font-size: 13.5px; line-height: 1.95; padding: 4px 6px; }
+    .divider-line { color: var(--muted); font-size: 11px; letter-spacing: 0.12em; margin: 4px 0; opacity: 0.75; }
+    .card-foot { display: flex; justify-content: space-between; padding-top: 14px; margin-top: 16px; border-top: 1px solid var(--line); color: var(--muted); }
+
+    /* 第 3 頁 Code / ZSH 雙欄設計 */
     .code-wrap { width: 100%; max-width: 1120px; }
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .code-lines { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.65; max-height: 230px; overflow-y: auto; transition: max-height 0.4s; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .right-col { display: flex; flex-direction: column; gap: 14px; }
+    .code-lines { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.65; max-height: 250px; overflow-y: auto; transition: max-height 0.4s; }
     .code-lines.expanded { max-height: 360px; }
-    .ln { color: var(--muted); display: inline-block; width: 24px; user-select: none; }
+    .ln { color: var(--muted); display: inline-block; width: 24px; }
     .kw { color: #b4697a; font-weight: 500; } .str { color: #5b8c7a; } .cm { color: var(--muted); font-style: italic; }
 
-    /* ZSH 互動終端機與技能表 */
-    .term-out { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; height: 110px; overflow-y: auto; white-space: pre-wrap; margin-bottom: 8px; }
-    .term-in { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    /* ZSH 終端機與技能表 */
+    .term-out { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.55; height: 82px; overflow-y: auto; white-space: pre-wrap; margin-bottom: 6px; }
+    .term-in { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); padding-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
     .term-in input { background: transparent; border: none; outline: none; color: var(--text); font-family: inherit; font-size: 12px; width: 100%; }
     .cmd-chip { cursor: pointer; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; }
     .cmd-chip:hover { border-color: var(--accent); color: var(--accent); }
-    .stack-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); font-size: 12px; }
+    .stack-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 12px; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag { padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+    .tag { padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
 
-    /* 列表與引言頁 */
-    .dark-bg { background: rgba(14,14,16,0.72); backdrop-filter: blur(4px); color: #f4f3ef; flex-direction: column; text-align: center; }
-    .item { display: flex; justify-content: space-between; align-items: center; padding: 18px 10px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; cursor: pointer; transition: 0.2s; }
+    /* 引言、作品與聯絡頁 */
+    .dark-bg { background: rgba(14,14,16,0.74); backdrop-filter: blur(4px); color: #f4f3ef; flex-direction: column; text-align: center; }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 16px 10px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; cursor: pointer; transition: 0.2s; }
     .item:first-of-type { border-top: 1px solid var(--line); }
     .item:hover { padding-left: 16px; background: rgba(255,255,255,0.06); }
 
@@ -102,34 +111,12 @@
   <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
 
   <div class="app">
-    <!-- 入場畫面 -->
     <div class="entry" id="entry">
-      <div class="row mono"><span>1234NOOBBBB_</span><span>SYSTEM INITIALIZED</span></div>
+      <div class="row mono"><span>1234NOOBBBB_</span><span>SYSTEM READY</span></div>
       <button type="button" class="enter-btn" id="enterBtn"><h2>ENTER</h2><span class="mono">CLICK TO INITIALIZE</span></button>
       <div class="row mono"><span>PORTFOLIO VOL.01</span><span>[ 00 / 06 ]</span></div>
     </div>
 
-    <!-- 頂部導覽列 -->
     <div class="top">
       <div class="mono"><strong>1234NOOBBBB_</strong><span class="sep"></span><span class="muted">PORTFOLIO VOL.01</span></div>
       <div style="display:flex;align-items:center;gap:10px;">
-        <span class="mono muted" id="clock">TPE 00:00:00</span>
-        <button type="button" class="pill mono" id="musicBtn">MUSIC: OFF</button>
-        <button type="button" class="pill mono" id="themeBtn">◐</button>
-      </div>
-    </div>
-
-    <!-- 6 頁內容軌道 -->
-    <div class="track" id="track">
-      <!-- 01: HERO -->
-      <section class="slide active">
-        <div class="grid">
-          <div class="anim d1">
-            <p class="mono muted">(01) — CREATIVE DEVELOPER & GAMER</p>
-            <h1 class="title">1234<br>NOOB<span class="accent">BBB_</span></h1>
-            <div class="bio-list anim d2">
-              <p>(=^▽^=) 我喜歡編程</p>
-              <p>(≧ω≦)/ 我喜歡打遊戲</p>
-              <p>ヾ(@^▽^@)ノ 我最喜歡果然翁在所有寶可夢裏</p>
-            </div>
-            <div class="meta anim d3">
