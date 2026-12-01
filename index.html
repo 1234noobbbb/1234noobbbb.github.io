@@ -1,408 +1,436 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1234noobbbb — portfolio</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-overlay: rgba(248, 249, 250, 0.82);
+      --text-main: #18181b;
+      --text-muted: #71717a;
+      --accent-pink: #f472b6;
+      --border-light: rgba(0, 0, 0, 0.08);
+      --card-bg: rgba(255, 255, 255, 0.72);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      user-select: none;
     }
 
-    html, body {
+    body, html {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      font-family: 'Inter', 'Noto Sans TC', sans-serif;
-      background-color: #eef1f5;
-      color: #18181b;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: #f4f4f5;
     }
 
-    #bg-gif {
+    /* Animated GIF Background */
+    .bg-gif {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       z-index: 0;
-      opacity: 0.3;
+      filter: blur(8px) brightness(1.05);
+      transform: scale(1.05);
+      opacity: 0.45;
       pointer-events: none;
     }
 
-    .grid-overlay {
+    .bg-tint {
       position: fixed;
       inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-      background-size: 50px 50px;
+      background: var(--bg-overlay);
       z-index: 1;
       pointer-events: none;
     }
 
-    #intro-screen {
+    /* Grid Crosshairs */
+    .grid-lines {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: #f4f6f9;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: opacity 0.5s ease;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background-image: 
+        linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+      background-size: 50vw 50vh;
     }
 
-    .enter-circle {
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      border: 2px solid #38bdf8;
-      background: #ffffff;
+    /* Click to Enter Overlay */
+    #enter-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #fafafa;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 16px 40px rgba(56, 189, 248, 0.25);
-      transition: transform 0.25s ease;
+      cursor: pointer;
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.9s;
     }
 
-    #intro-screen:hover .enter-circle {
-      transform: scale(1.06);
+    #enter-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .enter-circle {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: pulseRing 4s infinite ease-in-out;
+      transition: transform 0.4s ease;
+    }
+
+    #enter-screen:hover .enter-circle {
+      transform: scale(1.03);
+      border-color: rgba(244, 114, 182, 0.4);
     }
 
     .enter-title {
-      font-size: 1.7rem;
-      font-weight: 700;
-      color: #0f172a;
+      font-size: 2.2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: #27272a;
     }
 
     .enter-sub {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      color: #0284c7;
-      margin-top: 8px;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--text-muted);
+      margin-top: 12px;
       text-transform: uppercase;
     }
 
+    .enter-ready {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: #a1a1aa;
+      margin-top: 28px;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    /* Top & Bottom Fixed HUD */
     .hud-top, .hud-bottom {
       position: fixed;
-      left: 24px;
-      right: 24px;
+      left: 36px;
+      right: 36px;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: #334155;
-      z-index: 500;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      text-transform: uppercase;
     }
 
-    .hud-top { top: 20px; }
-    .hud-bottom { bottom: 20px; }
-
-    .music-btn, .arrow-btn {
-      cursor: pointer;
-      background: #ffffff;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      transition: all 0.2s ease;
-    }
-
-    .arrow-btn:hover, .music-btn:hover {
-      border-color: #38bdf8;
-      color: #0284c7;
-    }
+    .hud-top { top: 24px; }
+    .hud-bottom { bottom: 24px; }
 
     .nav-dots {
       display: flex;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.94);
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      gap: 14px;
+      align-items: center;
     }
 
-    .nav-item {
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
       cursor: pointer;
-      opacity: 0.5;
-      padding: 2px 5px;
-      transition: opacity 0.2s ease;
+      transition: color 0.3s;
+      padding: 4px;
     }
 
-    .nav-item.active {
-      opacity: 1;
-      font-weight: 700;
-      color: #0284c7;
+    .nav-btn.active, .nav-btn:hover {
+      color: var(--text-main);
+      font-weight: 600;
     }
 
-    .track {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 100%;
+    .music-toggle {
+      cursor: pointer;
       display: flex;
-      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.6);
+      padding: 5px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-light);
+      transition: all 0.3s;
+    }
+
+    .music-toggle:hover {
+      background: #fff;
+    }
+
+    .progress-bar-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(0,0,0,0.05);
+      z-index: 30;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 16.66%;
+      background: var(--accent-pink);
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Horizontal Track */
+    #track {
+      position: relative;
       z-index: 10;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      width: 600vw;
+      height: 100vh;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .panel {
       width: 100vw;
-      height: 100%;
+      height: 100vh;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 60px 8vw;
+      padding: 80px 8vw;
+      position: relative;
     }
 
+    /* Panel 1: Hero */
     .hero-grid {
       display: flex;
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      max-width: 1000px;
+      max-width: 1150px;
       gap: 40px;
     }
 
-    .tag {
+    .hero-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      color: #64748b;
-      margin-bottom: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      margin-bottom: 16px;
     }
 
     .hero-name {
-      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      font-size: clamp(3rem, 6.5vw, 5.8rem);
       font-weight: 700;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--text-main);
     }
 
-    .hero-name span { color: #38bdf8; }
+    .hero-name span {
+      color: var(--accent-pink);
+    }
 
     .hero-sub {
-      margin-top: 14px;
-      font-family: 'JetBrains Mono', monospace;
-      color: #475569;
+      margin-top: 22px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-avatar-wrap {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .avatar-ring {
-      width: 230px;
-      height: 230px;
+      position: absolute;
+      inset: -18px;
       border-radius: 50%;
-      padding: 8px;
-      background: #ffffff;
-      border: 2px solid #38bdf8;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-      animation: float 4s ease-in-out infinite;
+      border: 1px dashed rgba(0, 0, 0, 0.15);
+      animation: spinSlow 28s linear infinite;
     }
 
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
+    .hero-avatar {
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
       object-fit: cover;
+      border: 6px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      animation: floatAvatar 5s ease-in-out infinite;
     }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
+    .avatar-caption {
+      position: absolute;
+      bottom: -36px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
     }
 
-    .card {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: 16px;
-      padding: 28px 34px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
-      max-width: 760px;
+    /* Panel 2: Readme */
+    .section-center {
       width: 100%;
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .readme-line {
-      font-size: 1.15rem;
-      line-height: 2.1;
-    }
-
-    .dark-panel {
-      background: #141416;
-      color: #f4f4f5;
+      max-width: 780px;
       text-align: center;
     }
 
-    .works-row {
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 32px;
+    }
+
+    .terminal-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px 32px;
+      text-align: left;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.04);
+    }
+
+    .terminal-header {
       display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-      justify-content: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 20px;
+    }
+
+    .readme-lines {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      line-height: 2.1;
+      color: var(--text-main);
+      min-height: 150px;
+    }
+
+    .readme-line {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .readme-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .terminal-footer {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      padding-top: 16px;
+      margin-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Panel 3: Dark Interval */
+    .panel-dark {
+      background: #0d0d10;
+      color: #f4f4f5;
+    }
+
+    .dark-box {
+      text-align: center;
+    }
+
+    .dark-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      color: #71717a;
+      margin-bottom: 20px;
+    }
+
+    .dark-name {
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-shadow: 0 0 40px rgba(244, 114, 182, 0.25);
+    }
+
+    /* Panel 4: Selected Works */
+    .works-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 1120px;
+      gap: 48px;
+    }
+
+    .works-intro {
+      max-width: 340px;
     }
 
     .work-card {
-      width: 280px;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-    }
-
-    .work-card img {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 24px;
       width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 14px;
-    }
-
-    .handles-row {
-      display: flex;
-      align-items: center;
-      gap: 48px;
-      max-width: 900px;
-      width: 100%;
-      justify-content: center;
-    }
-
-    .star-circle {
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 2px solid #facc15;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 12px 28px rgba(250, 204, 21, 0.18);
-    }
-
-    .discord-box {
-      margin-top: 20px;
-      background: #ffffff;
-      border: 1px solid rgba(0, 0, 0, 0.12);
-      border-radius: 12px;
-      padding: 16px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      min-width: 290px;
-      transition: border-color 0.2s ease;
-    }
-
-    .discord-box:hover {
-      border-color: #38bdf8;
-    }
-
-    .back-btn {
-      margin-top: 24px;
-      padding: 10px 22px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 0, 0, 0.15);
-      background: #ffffff;
-      font-family: 'JetBrains Mono', monospace;
-      cursor: pointer;
-    }
-
-    .back-btn:hover {
-      border-color: #38bdf8;
-      color: #0284c7;
-    }
-
-    @media (max-width: 800px) {
-      .hero-grid, .handles-row {
-        flex-direction: column;
-        text-align: center;
-      }
-      .avatar-ring, .star-circle {
-        width: 160px;
-        height: 160px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <img id="bg-gif" src="wobbuffet-eat.gif" alt="bg" />
-  <div class="grid-overlay"></div>
-
-  <audio id="bg-music" loop preload="none">
-    <source src="music.mp3" type="audio/mpeg">
-  </audio>
-
-  <div id="intro-screen" onclick="enterPortfolio()">
-    <div class="enter-circle">
-      <div class="enter-title">click to enter</div>
-      <div class="enter-sub">1234noobbbb world</div>
-    </div>
-  </div>
-
-  <div class="hud-top">
-    <div>1234noobbbb — PORTFOLIO</div>
-    <button type="button" id="music-btn" class="music-btn" onclick="toggleMusic()">♪ Yoshi's Island OST - Flower Garden</button>
-  </div>
-
-  <main id="slider-track" class="track">
-
-    <!-- PANEL 0: HERO -->
-    <section class="panel">
-      <div class="hero-grid">
-        <div>
-          <div class="tag">— INDEX / IDENTITY</div>
-          <h1 class="hero-name">1234<span>noobbbb</span></h1>
-          <p class="hero-sub">developer / gamer / internet wanderer</p>
-        </div>
-        <div class="avatar-ring">
-          <img src="avatar.png" alt="avatar" onerror="this.src='https://placehold.co'" />
-        </div>
-      </div>
-    </section>
-
-    <!-- PANEL 1: README -->
-    <section class="panel">
-      <div class="card">
-        <div class="tag">— README.MD</div>
-        <h2 class="section-title">About Me</h2>
-        <p class="readme-line">👋 Hi, I'm <strong>1234noobbbb</strong>.</p>
-        <p class="readme-line">💻 Building cool stuff on the web & experimenting with code.</p>
-        <p class="readme-line">🎮 Gaming, music, and late-night side projects.</p>
-      </div>
-    </section>
-
-    <!-- PANEL 2: INTERMISSION -->
-    <section class="panel dark-panel">
-      <div>
-        <div class="tag" style="color: #a1a1aa;">— INTERMISSION</div>
-        <h2 class="section-title">Selected Works</h2>
-        <p style="font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">scroll or use arrows to explore →</p>
-      </div>
-    </section>
-
-    <!-- PANEL 3: WORKS -->
-    <section class="panel">
-      <div>
-        <div class="tag" style="text-align: center;">— PROJECTS</div>
-        <div class="works-row">
-          <div class="work-card">
-            <img src="work1.png" alt="Project 1" onerror="this.src='https://placehold.co'" />
+      max-width: 520px;
