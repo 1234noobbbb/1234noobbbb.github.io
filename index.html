@@ -1,151 +1,160 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>1234NOOBBBB_ — PORTFOLIO VOL.01</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root { --bg: rgba(244, 243, 239, 0.55); --entry-bg: rgba(244, 243, 239, 0.45); --text: #1c1c1c; --muted: #4a4946; --accent: #d99b9b; --line: rgba(28,28,28,0.22); --card: rgba(255,255,255,0.85); }
-    #theme-sw:checked ~ #app { --bg: rgba(17, 17, 18, 0.65); --entry-bg: rgba(17, 17, 18, 0.55); --text: #f0f0f0; --muted: #bbb; --accent: #e0a8a8; --line: rgba(255,255,255,0.22); --card: rgba(25,25,28,0.88); }
+    :root { --bg: rgba(244,243,239,0.52); --text: #1c1c1c; --muted: #4a4946; --accent: #d99b9b; --line: rgba(28,28,28,0.22); --card: rgba(255,255,255,0.85); }
+    #th:checked ~ .app { --bg: rgba(17,17,18,0.62); --text: #f0f0f0; --muted: #bbb; --accent: #e0a8a8; --line: rgba(255,255,255,0.22); --card: rgba(25,25,28,0.88); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; overflow: hidden; height: 100vh; width: 100vw; user-select: none; background: #111112; }
-    input[type="checkbox"], input[type="radio"] { display: none; }
-
-    /* 全螢幕 GIF 背景 (photo2.gif) 直接寫在 CSS 內，不會被過濾 */
-    #gif-layer {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      background-image: url('photo2.gif');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    #app { background: var(--bg); color: var(--text); height: 100vh; width: 100vw; transition: background 0.5s, color 0.5s; position: relative; overflow: hidden; z-index: 1; }
+    body { font-family: 'Inter', sans-serif; height: 100vh; width: 100vw; overflow: hidden; background: #111 url('photo2.gif') center/cover no-repeat fixed; user-select: none; }
+    input { display: none; }
+    .app { background: var(--bg); color: var(--text); height: 100vh; width: 100vw; position: relative; transition: 0.4s; }
     .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+    @keyframes pulse { 50% { transform: scale(1.06); opacity: 1; } }
 
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes floatSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    @keyframes pulseRing { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.06); opacity: 1; } }
-    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    .cursor-blink { display: inline-block; animation: blink 1s infinite; color: var(--accent); }
-
-    /* 入場畫面（半透明，背景 GIF 完整透出） */
-    #entry { position: fixed; inset: 0; background: var(--entry-bg); backdrop-filter: blur(2px); z-index: 100; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: opacity 0.8s, transform 0.8s, visibility 0.8s; }
-    #enter-sw:checked ~ #app #entry { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
-    .entry-row { display: flex; justify-content: space-between; }
-    .entry-btn { position: relative; margin: auto; width: 300px; height: 300px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); backdrop-filter: blur(8px); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.4s, border-color 0.4s; z-index: 101; }
-    .entry-btn::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px dashed var(--line); animation: spinSlow 28s linear infinite; pointer-events: none; }
-    .entry-btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); opacity: 0.5; animation: pulseRing 3s ease-in-out infinite; pointer-events: none; }
-    .entry-btn:hover { transform: scale(1.05); border-color: var(--text); }
-    .entry-btn h2 { font-weight: 400; font-size: 26px; margin-bottom: 10px; pointer-events: none; }
+    /* 入場畫面（半透明，透出背景 GIF） */
+    .entry { position: fixed; inset: 0; background: var(--bg); backdrop-filter: blur(3px); z-index: 50; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: 0.7s; }
+    #en:checked ~ .app .entry { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
+    .row { display: flex; justify-content: space-between; align-items: center; }
+    .enter-btn { margin: auto; width: 290px; height: 290px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: 0.35s; }
+    .enter-btn::before { content: ""; position: absolute; inset: -15px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 26s linear infinite; pointer-events: none; }
+    .enter-btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); opacity: 0.5; animation: pulse 3s ease-in-out infinite; pointer-events: none; }
+    .enter-btn:hover { transform: scale(1.05); border-color: var(--text); }
+    .enter-btn h2 { font-weight: 400; font-size: 26px; margin-bottom: 8px; }
 
     /* 頂部與底部導覽列 */
-    .top-bar, .bot-bar { position: fixed; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
-    .top-bar { top: 26px; }
-    .bot-bar { bottom: 26px; }
-    .flex-row { display: flex; align-items: center; gap: 14px; }
-    .line-sep { width: 32px; height: 1px; background: var(--line); }
-    .pill { background: var(--card); backdrop-filter: blur(8px); border: 1px solid var(--line); color: var(--text); padding: 5px 14px; border-radius: 99px; cursor: pointer; font-size: 11px; transition: 0.2s; display: inline-block; }
-    .pill:hover { border-color: var(--text); transform: translateY(-1px); }
+    .top, .bot { position: fixed; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
+    .top { top: 24px; }
+    .bot { bottom: 24px; }
+    .pill { background: var(--card); border: 1px solid var(--line); color: var(--text); padding: 5px 14px; border-radius: 99px; cursor: pointer; transition: 0.2s; }
+    .pill:hover { border-color: var(--text); }
 
     /* 6 頁橫向滑動軌道 */
-    #track { display: flex; width: 600vw; height: 100vh; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); position: relative; z-index: 2; }
-    #p1:checked ~ #app #track { transform: translateX(0vw); }
-    #p2:checked ~ #app #track { transform: translateX(-100vw); }
-    #p3:checked ~ #app #track { transform: translateX(-200vw); }
-    #p4:checked ~ #app #track { transform: translateX(-300vw); }
-    #p5:checked ~ #app #track { transform: translateX(-400vw); }
-    #p6:checked ~ #app #track { transform: translateX(-500vw); }
+    .track { display: flex; width: 600vw; height: 100vh; transition: transform 0.75s cubic-bezier(0.22,1,0.36,1); }
+    #p1:checked ~ .app .track { transform: translateX(0); }
+    #p2:checked ~ .app .track { transform: translateX(-100vw); }
+    #p3:checked ~ .app .track { transform: translateX(-200vw); }
+    #p4:checked ~ .app .track { transform: translateX(-300vw); }
+    #p5:checked ~ .app .track { transform: translateX(-400vw); }
+    #p6:checked ~ .app .track { transform: translateX(-500vw); }
 
-    .slide { width: 100vw; height: 100vh; padding: 90px 10vw; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .grid-2 { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1120px; gap: 40px; }
-    .hero-title { font-size: clamp(52px, 7.5vw, 108px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; margin: 12px 0 20px; }
+    .slide { width: 100vw; height: 100vh; padding: 80px 10vw; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .grid { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1100px; gap: 40px; }
+    .title { font-size: clamp(50px, 7.5vw, 104px); font-weight: 600; line-height: 1; margin: 12px 0 24px; letter-spacing: -0.04em; }
     .accent { color: var(--accent); }
     .muted { color: var(--muted); }
-    .meta-row { display: flex; gap: 48px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .meta { display: flex; gap: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
 
-    /* 圓形大頭貼 (photo1.png) 直接寫在 CSS 內，不會被過濾 */
-    .orbit { width: 330px; height: 330px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; animation: floatSoft 5s ease-in-out infinite; background: rgba(255,255,255,0.25); backdrop-filter: blur(4px); }
-    .orbit::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed var(--line); animation: spinSlow 35s linear infinite; pointer-events: none; }
-    .avatar-circle {
-      width: 255px;
-      height: 255px;
-      border-radius: 50%;
-      border: 3px solid var(--card);
-      background-color: var(--card);
-      background-image: url('photo1.png');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      transition: transform 0.4s;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-    }
-    .orbit:hover .avatar-circle { transform: scale(1.04); }
-    .caption { position: absolute; bottom: -26px; right: 10px; color: var(--muted); }
+    /* 圓形頭像 (photo1.png) */
+    .orbit { width: 320px; height: 320px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; animation: float 5s ease-in-out infinite; background: rgba(255,255,255,0.2); }
+    .orbit::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 30s linear infinite; pointer-events: none; }
+    .avatar { width: 250px; height: 250px; border-radius: 50%; border: 3px solid var(--card); background: var(--card) url('photo1.png') center/cover no-repeat; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+    .cap { position: absolute; bottom: -24px; right: 10px; color: var(--muted); }
 
-    /* 卡片與區塊 */
-    .box { background: var(--card); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 12px; padding: 28px; width: 100%; max-width: 720px; transition: 0.3s; }
-    .box:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .box-head { display: flex; justify-content: space-between; padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1px solid var(--line); color: var(--muted); }
-    .lines p { font-size: 17px; line-height: 2.1; }
-    .dark-slide { background: rgba(14, 14, 16, 0.65); backdrop-filter: blur(3px); color: #f4f3ef; flex-direction: column; text-align: center; }
-    .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 1050px; }
+    /* 卡片與內容 */
+    .box { background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 12px; padding: 28px; width: 100%; max-width: 720px; }
+    .head { display: flex; justify-content: space-between; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .box p { font-size: 17px; line-height: 2; }
+    .dark-bg { background: rgba(14,14,16,0.65); color: #f4f3ef; flex-direction: column; text-align: center; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 1000px; }
     pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; overflow-x: auto; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .tag { padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: 12px; }
-    .item { display: flex; justify-content: space-between; align-items: center; padding: 20px 12px; border-bottom: 1px solid var(--line); cursor: pointer; transition: 0.25s; text-decoration: none; color: inherit; }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 18px 8px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; cursor: pointer; }
     .item:first-of-type { border-top: 1px solid var(--line); }
-    .item:hover { background: var(--card); padding-left: 18px; }
 
-    /* 底部進度條與頁碼切換 */
+    /* 底部進度條與按鈕 */
     .dots { display: flex; gap: 8px; }
-    .dot { width: 18px; height: 4px; background: var(--line); cursor: pointer; transition: 0.35s; display: inline-block; }
-    #p1:checked ~ #app .d1, #p2:checked ~ #app .d2, #p3:checked ~ #app .d3, #p4:checked ~ #app .d4, #p5:checked ~ #app .d5, #p6:checked ~ #app .d6 { width: 32px; background: var(--text); }
-
-    .pnum { display: none; }
-    #p1:checked ~ #app .n1, #p2:checked ~ #app .n2, #p3:checked ~ #app .n3, #p4:checked ~ #app .n4, #p5:checked ~ #app .n5, #p6:checked ~ #app .n6 { display: inline; }
-
-    .navs { display: none; gap: 8px; }
-    #p1:checked ~ #app .g1, #p2:checked ~ #app .g2, #p3:checked ~ #app .g3, #p4:checked ~ #app .g4, #p5:checked ~ #app .g5, #p6:checked ~ #app .g6 { display: flex; }
+    .dot { width: 18px; height: 4px; background: var(--line); cursor: pointer; transition: 0.3s; }
+    #p1:checked ~ .app .d1, #p2:checked ~ .app .d2, #p3:checked ~ .app .d3, #p4:checked ~ .app .d4, #p5:checked ~ .app .d5, #p6:checked ~ .app .d6 { width: 32px; background: var(--text); }
+    .num, .nav { display: none; gap: 8px; }
+    #p1:checked ~ .app .n1, #p2:checked ~ .app .n2, #p3:checked ~ .app .n3, #p4:checked ~ .app .n4, #p5:checked ~ .app .n5, #p6:checked ~ .app .n6 { display: inline; }
+    #p1:checked ~ .app .g1, #p2:checked ~ .app .g2, #p3:checked ~ .app .g3, #p4:checked ~ .app .g4, #p5:checked ~ .app .g5, #p6:checked ~ .app .g6 { display: flex; }
 
     @media (max-width: 860px) {
-      .grid-2, .code-grid { flex-direction: column; grid-template-columns: 1fr; }
-      .orbit { width: 220px; height: 220px; }
-      .avatar-circle { width: 170px; height: 170px; }
-      .slide { padding: 80px 24px; }
+      .grid, .cols { flex-direction: column; grid-template-columns: 1fr; }
+      .orbit { width: 210px; height: 210px; }
+      .avatar { width: 165px; height: 165px; }
     }
   </style>
 </head>
 <body>
-  <p id="gif-layer"></p>
+  <input type="checkbox" id="en">
+  <input type="checkbox" id="th">
+  <input type="radio" name="p" id="p1" checked>
+  <input type="radio" name="p" id="p2">
+  <input type="radio" name="p" id="p3">
+  <input type="radio" name="p" id="p4">
+  <input type="radio" name="p" id="p5">
+  <input type="radio" name="p" id="p6">
 
-  <input type="checkbox" id="enter-sw">
-  <input type="checkbox" id="theme-sw">
-  <input type="radio" name="pg" id="p1" checked>
-  <input type="radio" name="pg" id="p2">
-  <input type="radio" name="pg" id="p3">
-  <input type="radio" name="pg" id="p4">
-  <input type="radio" name="pg" id="p5">
-  <input type="radio" name="pg" id="p6">
+  <div class="app">
+    <div class="entry">
+      <div class="row mono"><span>1234NOOBBBB_</span><span>SECURITY VERIFIED</span></div>
+      <label for="en" class="enter-btn"><h2>ENTER</h2><span class="mono">CLICK TO INITIALIZE</span></label>
+      <div class="row mono"><span>PORTFOLIO VOL.01</span><span>[ 00 / 06 ]</span></div>
+    </div>
 
-  <section id="app">
-    <section id="entry">
-      <p class="entry-row mono"><span>1234NOOBBBB_</span><span>GITHUB PAGES READY</span></p>
-      <label for="enter-sw" class="entry-btn">
-        <h2>ENTER</h2>
-        <span class="mono">CLICK TO INITIALIZE</span>
-      </label>
-      <p class="entry-row mono"><span>PORTFOLIO VOL.01</span><span>[ 00 / 06 ]</span></p>
-    </section>
+    <div class="top">
+      <span class="mono"><strong>1234NOOBBBB_</strong> — VOL.01</span>
+      <label for="th" class="pill mono">DARK / LIGHT</label>
+    </div>
 
-    <section class="top-bar">
-      <p class="flex-row">
-        <span class="mono" style="font-weight:500;">1234NOOBBBB_</span>
+    <div class="track">
+      <section class="slide">
+        <div class="grid">
+          <div>
+            <p class="mono muted">CREATIVE DEVELOPER & DESIGNER</p>
+            <h1 class="title">1234<br>NOOB<span class="accent">BBB_</span></h1>
+            <div class="meta">
+              <p><span class="mono muted">HOSTED ON</span><br><span class="mono">GITHUB PAGES</span></p>
+              <p><span class="mono muted">NAVIGATION</span><br><span class="mono">CLICK NEXT BELOW →</span></p>
+            </div>
+          </div>
+          <div class="orbit">
+            <div class="avatar"></div>
+            <span class="mono cap">FIG. 01 — AVATAR</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="box">
+          <div class="head mono"><span>README.MD</span><span>ABOUT ME</span></div>
+          <p>你好，我是 <strong>1234NOOBBBB_</strong>。</p>
+          <p>喜歡玩遊戲和寫程式，專注於網頁前端設計、Discord 機器人開發以及 Roblox 創作。</p>
+          <p>相信「少即是多」，用乾淨俐落的程式碼打造有趣的互動體驗。</p>
+        </div>
+      </section>
+
+      <section class="slide dark-bg">
+        <p class="mono accent" style="margin-bottom:14px;">// INTERMISSION</p>
+        <h2 style="font-size:clamp(26px,4vw,48px);font-weight:400;max-width:780px;">"Code is like humor. When you have to explain it, it’s bad."</h2>
+        <p class="mono" style="color:#ccc;margin-top:20px;">CLICK NEXT TO CONTINUE →</p>
+      </section>
+
+      <section class="slide">
+        <div class="cols">
+          <div class="box">
+            <div class="head mono"><span>PROFILE.JSON</span><span>SKILLS</span></div>
+            <pre>{
+  "alias": "1234NOOBBBB_",
+  "discord": "carson212120",
+  "stack": ["HTML/CSS", "Discord.js", "Roblox Studio"]
+}</pre>
+          </div>
+          <div class="box">
+            <div class="head mono"><span>SYSTEM_LOG.TXT</span><span>STATUS</span></div>
+            <pre class="muted">> Initializing NOOB-OS v1.0...
+> Loading modules: [UI, MOTION, GITHUB]
+> Ready for next project.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="box">
+          <div class="head mono"><span>SELECTED_PROJECTS</span><span>03 ITEMS</span></div>
