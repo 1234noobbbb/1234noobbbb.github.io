@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,20 +19,20 @@
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     .cursor-blink { display: inline-block; animation: blink 1s infinite; color: var(--accent); }
 
-    /* Full-Screen GIF Background (photo2.gif) */
+    /* 全螢幕 GIF 背景 (photo2.gif) */
     .bg-gif { position: fixed; inset: 0; background: url('photo2.gif') center / cover no-repeat; opacity: 0.28; filter: blur(2px); z-index: 0; pointer-events: none; }
 
-    /* Entry Screen */
+    /* 入場畫面 */
     #entry { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: opacity 0.8s, transform 0.8s, visibility 0.8s; }
     #entry.hide { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
     .entry-row { display: flex; justify-content: space-between; }
-    .entry-btn { position: relative; margin: auto; width: 300px; height: 300px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.4s, border-color 0.4s; }
+    .entry-btn { position: relative; margin: auto; width: 300px; height: 300px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.4s, border-color 0.4s; z-index: 101; }
     .entry-btn::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px dashed var(--line); animation: spinSlow 28s linear infinite; pointer-events: none; }
     .entry-btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); opacity: 0.4; animation: pulseRing 3s ease-in-out infinite; pointer-events: none; }
     .entry-btn:hover { transform: scale(1.05); border-color: var(--text); }
     .entry-btn h2 { font-weight: 400; font-size: 26px; margin-bottom: 10px; pointer-events: none; }
 
-    /* Top & Bottom Bars */
+    /* 頂部與底部導覽列 */
     .top-bar, .bot-bar { position: fixed; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
     .top-bar { top: 26px; }
     .bot-bar { bottom: 26px; }
@@ -41,7 +41,7 @@
     .pill { background: var(--card); backdrop-filter: blur(8px); border: 1px solid var(--line); color: var(--text); padding: 5px 14px; border-radius: 99px; cursor: pointer; font-size: 11px; transition: 0.2s; }
     .pill:hover { border-color: var(--text); transform: translateY(-1px); }
 
-    /* 6-Page Slider */
+    /* 6 頁橫向滑動軌道 */
     #track { display: flex; width: 600vw; height: 100vh; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); position: relative; z-index: 1; }
     .slide { width: 100vw; height: 100vh; padding: 90px 10vw; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .grid-2 { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1120px; gap: 40px; }
@@ -50,14 +50,14 @@
     .muted { color: var(--muted); }
     .meta-row { display: flex; gap: 48px; margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); }
 
-    /* Circular Avatar (photo1.png) */
+    /* 圓形大頭貼 (photo1.png) */
     .orbit { width: 330px; height: 330px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; animation: floatSoft 5s ease-in-out infinite; }
     .orbit::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed var(--line); animation: spinSlow 35s linear infinite; pointer-events: none; }
     .avatar { width: 250px; height: 250px; border-radius: 50%; border: 2px solid var(--line); background: var(--card) url('photo1.png') center / cover no-repeat; transition: transform 0.4s; }
     .orbit:hover .avatar { transform: scale(1.04); }
     .caption { position: absolute; bottom: -26px; right: 10px; color: var(--muted); }
 
-    /* Cards & Boxes */
+    /* 卡片與區塊 */
     .box { background: var(--card); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 12px; padding: 28px; width: 100%; max-width: 720px; transition: 0.3s; }
     .box:hover { transform: translateY(-3px); border-color: var(--accent); }
     .box-head { display: flex; justify-content: space-between; padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1px solid var(--line); color: var(--muted); }
@@ -87,7 +87,7 @@
 
   <section id="entry">
     <p class="entry-row mono"><span>1234NOOBBBB_</span><span>GITHUB PAGES READY</span></p>
-    <button type="button" class="entry-btn" onclick="startSite()">
+    <button type="button" class="entry-btn" id="enterBtn">
       <h2>ENTER</h2>
       <span class="mono">CLICK TO INITIALIZE</span>
     </button>
@@ -100,7 +100,7 @@
       <span class="line-sep"></span>
       <span class="mono muted">VOL.01</span>
     </p>
-    <button type="button" class="pill mono" onclick="document.body.classList.toggle('dark')">DARK / LIGHT</button>
+    <button type="button" class="pill mono" id="themeBtn">DARK / LIGHT</button>
   </section>
 
   <section id="track">
@@ -109,7 +109,7 @@
         <section>
           <p class="mono muted">CREATIVE DEVELOPER & DESIGNER</p>
           <h1 class="hero-title">1234<br>NOOB<span class="accent">BBB_</span></h1>
-          <p class="muted" style="max-width:440px;line-height:1.7;">探索極簡介面、互動代碼與數位美學嘅個人實驗室。</p>
+          <p class="muted" style="max-width:440px;line-height:1.7;">探索極簡介面、互動程式碼與數位美學的個人實驗室。</p>
           <section class="meta-row">
             <p><span class="mono muted">HOSTED ON</span><br><span class="mono">GITHUB PAGES</span></p>
             <p><span class="mono muted">NAVIGATION</span><br><span class="mono">CLICK NEXT BELOW →</span></p>
@@ -126,9 +126,9 @@
       <section class="box">
         <p class="box-head mono"><span>README.MD</span><span>ABOUT ME</span></p>
         <section class="lines">
-          <p>你好，我係 <strong>1234NOOBBBB_</strong>。</p>
-          <p>鍾意打遊戲同編程，專注於網頁前端設計、Discord Bot 開發同埋 Roblox 創作。</p>
-          <p>相信「少即是多」，用乾淨俐落嘅程式碼打造有趣嘅互動體驗<span class="cursor-blink">_</span></p>
+          <p>你好，我是 <strong>1234NOOBBBB_</strong>。</p>
+          <p>喜歡玩遊戲和寫程式，專注於網頁前端設計、Discord 機器人開發以及 Roblox 創作。</p>
+          <p>相信「少即是多」，用乾淨俐落的程式碼打造有趣的互動體驗<span class="cursor-blink">_</span></p>
         </section>
       </section>
     </section>
@@ -153,3 +153,6 @@
   ],
   "status": "Building Cool Stuff"
 }</pre>
+          <p class="tags">
+            <span class="tag mono">HTML/CSS</span>
+            <span class="tag mono">Discord Bot</span>
