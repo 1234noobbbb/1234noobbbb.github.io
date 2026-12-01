@@ -22,7 +22,7 @@
     .bg-blur { position: fixed; inset: 0; background: url('photo1.png') center/cover; opacity: 0.14; filter: blur(22px); z-index: -1; pointer-events: none; animation: bgDrift 18s ease-in-out infinite; }
     #entry-screen { position: fixed; inset: 0; background: var(--bg); z-index: 100; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: opacity 0.8s, transform 0.8s, visibility 0.8s; }
     #entry-screen.hidden { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
-    .entry-center { position: relative; margin: auto; width: 300px; height: 300px; border-radius: 50%; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.4s, border-color 0.4s; z-index: 101; }
+    .entry-center { position: relative; margin: auto; width: 300px; height: 300px; border-radius: 50%; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.4s, border-color 0.4s; z-index: 999; }
     .entry-center::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 1px dashed var(--line); animation: spinSlow 28s linear infinite; pointer-events: none; }
     .entry-center::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); opacity: 0.4; animation: pulseRing 3s ease-in-out infinite; pointer-events: none; }
     .entry-center:hover { transform: scale(1.05); border-color: var(--text); }
@@ -83,14 +83,14 @@
 <body>
   <div class="bg-blur"></div>
 
-  <!-- 1. 入場畫面 (第一個按鈕 .entry-center) -->
+  <!-- 1. 入場畫面 (已加上直接 onclick 確保一定觸發) -->
   <div id="entry-screen">
     <div style="display: flex; justify-content: space-between;" class="mono">
       <span>1234NOOBBBB_</span>
       <span>GITHUB PAGES READY</span>
     </div>
 
-    <div class="entry-center" id="enter-btn">
+    <div class="entry-center" id="enter-btn" onclick="enterSite()">
       <h2>ENTER</h2>
       <span class="mono">CLICK TO INITIALIZE</span>
     </div>
@@ -109,7 +109,7 @@
       <span class="mono" style="color: var(--muted);">VOL.01</span>
     </div>
     <div class="header-right">
-      <button class="pill-btn mono" id="theme-toggle">DARK MODE</button>
+      <button class="pill-btn mono" id="theme-toggle" onclick="toggleTheme()">DARK MODE</button>
     </div>
   </header>
 
@@ -126,4 +126,3 @@
           </p>
           <div class="meta-row anim-item delay-4">
             <div>
-              <div class="mono" style="color: var(--muted);">HOSTED ON</div>
