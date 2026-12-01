@@ -70,6 +70,11 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 16px 40px rgba(56, 189, 248, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    #intro-screen:hover .enter-circle {
+      transform: scale(1.06);
     }
 
     .enter-title {
@@ -97,24 +102,32 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
       color: #334155;
-      z-index: 50;
+      z-index: 500;
     }
 
     .hud-top { top: 20px; }
     .hud-bottom { bottom: 20px; }
 
-    .music-btn {
+    .music-btn, .arrow-btn {
       cursor: pointer;
       background: #ffffff;
       padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+    }
+
+    .arrow-btn:hover, .music-btn:hover {
+      border-color: #38bdf8;
+      color: #0284c7;
     }
 
     .nav-dots {
       display: flex;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.92);
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.94);
       padding: 6px 14px;
       border-radius: 999px;
       border: 1px solid rgba(0, 0, 0, 0.08);
@@ -123,7 +136,7 @@
     .nav-item {
       cursor: pointer;
       opacity: 0.5;
-      padding: 2px 4px;
+      padding: 2px 5px;
     }
 
     .nav-item.active {
@@ -334,10 +347,10 @@
 
   <div class="hud-top">
     <div>1234noobbbb — PORTFOLIO</div>
-    <div id="music-btn" class="music-btn" onclick="toggleMusic()">♪ Yoshi's Island OST - Flower Garden</div>
+    <button type="button" id="music-btn" class="music-btn" onclick="toggleMusic()">♪ Yoshi's Island OST - Flower Garden</button>
   </div>
 
-  <div id="slider-track" class="track">
+  <main id="slider-track" class="track">
 
     <section class="panel">
       <div class="hero-grid">
@@ -388,10 +401,3 @@
         <h2 class="section-title" style="text-align:center;">Selected works.</h2>
         <div class="works-row">
           <div class="work-card">
-            <img src="photo3.png" alt="果然翁 Bot" onerror="this.src='photo1.png'">
-            <div class="tag">01 · DISCORD BOT</div>
-            <div style="font-weight:700; font-size:1.1rem;">團長最好的伙伴 | 果然翁</div>
-          </div>
-          <div class="work-card">
-            <img src="photo1.png" alt="Portfolio">
-            <div class="tag">02 · WEBSITE</div>
