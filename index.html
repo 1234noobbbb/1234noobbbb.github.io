@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>1234NOOBBBB_ — PORTFOLIO VOL.01</title>
   <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root { --bg: #f4f3ef; --text: #1c1c1c; --muted: #7a7974; --accent: #d99b9b; --line: rgba(28,28,28,0.14); --card: rgba(255,255,255,0.68); }
@@ -59,14 +60,14 @@
     .readme-lines p { font-size: 17px; line-height: 2.1; }
     .interval-slide { background: #0e0e10; color: #f4f3ef; flex-direction: column; text-align: center; }
     .code-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 1050px; }
-    pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; overflow-x: auto; }
+    pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; overflow-x: auto; max-height: 220px; }
     .terminal-input-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
     .terminal-input-row input { background: transparent; border: none; outline: none; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 12px; width: 100%; }
     .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .tag { padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: 12px; transition: 0.2s; }
     .tag:hover { transform: translateY(-2px); background: var(--accent); color: #fff; border-color: var(--accent); }
     .contact-card { width: 100%; max-width: 520px; }
-    .contact-item { display: flex; justify-content: space-between; align-items: center; padding: 22px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; transition: 0.25s; }
+    .contact-item { display: flex; justify-content: space-between; align-items: center; padding: 20px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; transition: 0.25s; text-decoration: none; color: inherit; }
     .contact-item:hover { background: var(--card); padding-left: 18px; }
     .dots { display: flex; gap: 8px; }
     .dot { width: 18px; height: 3px; background: var(--line); cursor: pointer; transition: 0.35s; }
@@ -80,33 +81,49 @@
   </style>
 </head>
 <body>
-  <div id="yt-player" style="position:fixed; left:-9999px; top:-9999px;"></div>
-  <script src="https://youtube.com"></script>
   <div class="bg-blur"></div>
 
+  <!-- 1. 入場畫面 (第一個按鈕 .entry-center) -->
   <div id="entry-screen">
-    <div style="display:flex; justify-content:space-between;"><span class="mono">+ 1234NOOBBBB_</span><span class="mono">VOL.01 — 2026 +</span></div>
-    <div class="entry-center" id="enter-btn">
-      <h2>click to enter</h2>
-      <span class="mono" style="color:var(--muted);">a quiet little world</span>
-      <span class="mono" style="color:var(--muted); margin-top:6px; font-size:10px;">♪ yoshi's island - flower garden</span>
+    <div style="display: flex; justify-content: space-between;" class="mono">
+      <span>1234NOOBBBB_</span>
+      <span>GITHUB PAGES READY</span>
     </div>
-    <div style="display:flex; justify-content:space-between;"><span class="mono">+ INDEX / ENTRY</span><span class="mono">♪ SOUND ON +</span></div>
+
+    <div class="entry-center" id="enter-btn">
+      <h2>ENTER</h2>
+      <span class="mono">CLICK TO INITIALIZE</span>
+    </div>
+
+    <div style="display: flex; justify-content: space-between;" class="mono">
+      <span>PORTFOLIO VOL.01</span>
+      <span>[ 00 / 06 ]</span>
+    </div>
   </div>
 
+  <!-- 2. 頂部導覽列 -->
   <header>
-    <div class="header-left"><span class="mono" style="font-weight:600;">1234NOOBBBB_</span><div class="line-sep"></div><span class="mono" style="color:var(--muted);">PORTFOLIO — VOL.01</span></div>
+    <div class="header-left">
+      <span class="mono" style="font-weight: 500;">1234NOOBBBB_</span>
+      <div class="line-sep"></div>
+      <span class="mono" style="color: var(--muted);">VOL.01</span>
+    </div>
     <div class="header-right">
-      <span class="mono" id="clock">HKG 00:00:00</span>
-      <button class="pill-btn mono" id="music-btn">♪ MUSIC: READY</button>
-      <button class="pill-btn mono" id="theme-btn">◐</button>
+      <button class="pill-btn mono" id="theme-toggle">DARK MODE</button>
     </div>
   </header>
 
-  <div class="slides-wrapper" id="slides">
-    <section class="slide">
+  <!-- 3. 六個橫向滑動分頁 -->
+  <main class="slides-wrapper" id="slides-wrapper">
+    <!-- Slide 01: Hero -->
+    <section class="slide" data-index="0">
       <div class="hero-grid">
         <div>
-          <span class="mono anim-item delay-1" style="display:block; color:var(--muted);">(01) ——— INDEX / IDENTITY</span>
-          <h1 class="hero-title anim-item delay-2">1234noobbb<span>b</span></h1>
-          <p class="anim-item delay-3" style="font-size:16px; color:var(--muted);"><strong style="color:var(--text);">• 1234noobbbb_</strong> &nbsp; gamer, code creator &amp; digital creator.</p>
+          <div class="mono anim-item delay-1" style="color: var(--muted);">CREATIVE DEVELOPER & DESIGNER</div>
+          <h1 class="hero-title anim-item delay-2">1234<br>NOOB<span>BBB_</span></h1>
+          <p class="anim-item delay-3" style="color: var(--muted); max-width: 440px; line-height: 1.7;">
+            探索極簡介面、互動代碼與數位美學嘅個人實驗室。
+          </p>
+          <div class="meta-row anim-item delay-4">
+            <div>
+              <div class="mono" style="color: var(--muted);">HOSTED ON</div>
