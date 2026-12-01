@@ -57,6 +57,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: opacity 0.5s ease;
     }
 
     .enter-circle {
@@ -117,6 +118,7 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.75rem;
+      transition: all 0.2s ease;
     }
 
     .arrow-btn:hover, .music-btn:hover {
@@ -137,6 +139,7 @@
       cursor: pointer;
       opacity: 0.5;
       padding: 2px 5px;
+      transition: opacity 0.2s ease;
     }
 
     .nav-item.active {
@@ -305,6 +308,11 @@
       align-items: center;
       cursor: pointer;
       min-width: 290px;
+      transition: border-color 0.2s ease;
+    }
+
+    .discord-box:hover {
+      border-color: #38bdf8;
     }
 
     .back-btn {
@@ -315,6 +323,11 @@
       background: #ffffff;
       font-family: 'JetBrains Mono', monospace;
       cursor: pointer;
+    }
+
+    .back-btn:hover {
+      border-color: #38bdf8;
+      color: #0284c7;
     }
 
     @media (max-width: 800px) {
@@ -338,12 +351,12 @@
     <source src="music.mp3" type="audio/mpeg">
   </audio>
 
-  <button type="button" id="intro-screen" style="border:none; outline:none;" onclick="enterPortfolio()">
+  <div id="intro-screen" onclick="enterPortfolio()">
     <div class="enter-circle">
       <div class="enter-title">click to enter</div>
       <div class="enter-sub">1234noobbbb world</div>
     </div>
-  </button>
+  </div>
 
   <div class="hud-top">
     <div>1234noobbbb — PORTFOLIO</div>
@@ -352,52 +365,44 @@
 
   <main id="slider-track" class="track">
 
+    <!-- PANEL 0: HERO -->
     <section class="panel">
       <div class="hero-grid">
         <div>
           <div class="tag">— INDEX / IDENTITY</div>
-          <h1 class="hero-name">1234noobbbb<span>.</span></h1>
-          <div class="hero-sub">@1234noobbbb · gamer, coder &amp; wobbuffet fan</div>
+          <h1 class="hero-name">1234<span>noobbbb</span></h1>
+          <p class="hero-sub">developer / gamer / internet wanderer</p>
         </div>
         <div class="avatar-ring">
-          <img src="photo2.png" alt="avatar" onerror="this.src='photo1.png'">
+          <img src="avatar.png" alt="avatar" onerror="this.src='https://placehold.co'" />
         </div>
       </div>
     </section>
 
+    <!-- PANEL 1: README -->
     <section class="panel">
       <div class="card">
-        <div class="tag">— README.TXT</div>
-        <h2 class="section-title">A small readme.</h2>
-        <div class="readme-line">(≧ω≦)/ 我喜歡打遊戲</div>
-        <div class="readme-line">(=^▽^=)我喜歡編程</div>
-        <div class="readme-line">ヾ(@^▽^@)ノ 我最喜歡果然翁在所有寶可夢裏</div>
+        <div class="tag">— README.MD</div>
+        <h2 class="section-title">About Me</h2>
+        <p class="readme-line">👋 Hi, I'm <strong>1234noobbbb</strong>.</p>
+        <p class="readme-line">💻 Building cool stuff on the web & experimenting with code.</p>
+        <p class="readme-line">🎮 Gaming, music, and late-night side projects.</p>
       </div>
     </section>
 
+    <!-- PANEL 2: INTERMISSION -->
     <section class="panel dark-panel">
       <div>
-        <div class="tag" style="color:#a1a1aa;">A QUIET INTERVAL</div>
-        <h2 class="hero-name">1234noobbbb</h2>
-        <div class="tag" style="color:#a1a1aa; margin-top:14px;">CODE / GAMES / POKÉMON</div>
+        <div class="tag" style="color: #a1a1aa;">— INTERMISSION</div>
+        <h2 class="section-title">Selected Works</h2>
+        <p style="font-family: 'JetBrains Mono', monospace; color: #a1a1aa;">scroll or use arrows to explore →</p>
       </div>
     </section>
 
-    <section class="panel">
-      <div class="card" style="font-family:'JetBrains Mono', monospace; line-height:1.8;">
-        <div class="tag">// PROFILE CONFIG</div>
-        <div>export const profile = {</div>
-        <div>&nbsp;&nbsp;name: "1234noobbbb",</div>
-        <div>&nbsp;&nbsp;discord: "carson212120",</div>
-        <div>&nbsp;&nbsp;favorite: "果然翁 (Wobbuffet)",</div>
-        <div>&nbsp;&nbsp;bgm: "Yoshi's Island OST - Flower Garden"</div>
-        <div>};</div>
-      </div>
-    </section>
-
+    <!-- PANEL 3: WORKS -->
     <section class="panel">
       <div>
-        <div class="tag" style="text-align:center;">— SELECTED WORKS</div>
-        <h2 class="section-title" style="text-align:center;">Selected works.</h2>
+        <div class="tag" style="text-align: center;">— PROJECTS</div>
         <div class="works-row">
           <div class="work-card">
+            <img src="work1.png" alt="Project 1" onerror="this.src='https://placehold.co'" />
