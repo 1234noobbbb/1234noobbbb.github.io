@@ -6,155 +6,130 @@
   <title>1234NOOBBBB_ — PORTFOLIO VOL.01</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root { --bg: rgba(244,243,239,0.52); --text: #1c1c1c; --muted: #4a4946; --accent: #d99b9b; --line: rgba(28,28,28,0.25); --card: rgba(255,255,255,0.88); }
-    body.dark { --bg: rgba(17,17,18,0.62); --text: #f0f0f0; --muted: #bbb; --accent: #e0a8a8; --line: rgba(255,255,255,0.25); --card: rgba(25,25,28,0.88); }
+    :root { --bg: rgba(244,243,239,0.68); --text: #1c1c1c; --muted: #6e6d68; --accent: #d99b9b; --line: rgba(28,28,28,0.16); --card: rgba(255,255,255,0.82); }
+    body.dark { --bg: rgba(16,16,18,0.74); --text: #f0f0f0; --muted: #999; --accent: #e0a8a8; --line: rgba(255,255,255,0.16); --card: rgba(24,24,27,0.86); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', sans-serif; height: 100vh; width: 100vw; overflow: hidden; background: #111 url('photo2.gif') center/cover no-repeat fixed; color: var(--text); user-select: none; }
-    .app { background: var(--bg); height: 100vh; width: 100vw; position: relative; transition: 0.4s; }
+    .app { background: var(--bg); height: 100vh; width: 100vw; position: relative; transition: background 0.4s, color 0.4s; }
     .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes float { 50% { transform: translateY(-10px); } }
+    @keyframes pulse { 50% { transform: scale(1.05); opacity: 0.9; } }
+    @keyframes blink { 50% { opacity: 0; } }
+    .cursor { display: inline-block; animation: blink 1s infinite; color: var(--accent); }
 
-    .entry { position: fixed; inset: 0; background: var(--bg); backdrop-filter: blur(3px); z-index: 50; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: 0.6s; }
-    .entry.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    /* 入場畫面 */
+    .entry { position: fixed; inset: 0; background: var(--bg); backdrop-filter: blur(4px); z-index: 60; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 36px; transition: 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .entry.hide { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
     .row { display: flex; justify-content: space-between; align-items: center; }
-    .enter-btn { margin: auto; width: 280px; height: 280px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: 0.3s; }
-    .enter-btn::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 25s linear infinite; pointer-events: none; }
-    .enter-btn:hover { transform: scale(1.05); }
+    .enter-btn { margin: auto; width: 290px; height: 290px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); backdrop-filter: blur(10px); color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: 0.35s; }
+    .enter-btn::before { content: ""; position: absolute; inset: -15px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 26s linear infinite; pointer-events: none; }
+    .enter-btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--accent); opacity: 0.45; animation: pulse 3s ease-in-out infinite; pointer-events: none; }
+    .enter-btn:hover { transform: scale(1.05); border-color: var(--text); }
     .enter-btn h2 { font-weight: 400; font-size: 26px; margin-bottom: 8px; }
 
+    /* 頂部與底部導覽 */
     .top, .bot { position: fixed; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
     .top { top: 24px; }
     .bot { bottom: 24px; }
-    .pill { background: var(--card); border: 1px solid var(--line); color: var(--text); padding: 5px 14px; border-radius: 99px; cursor: pointer; }
+    .sep { display: inline-block; width: 28px; height: 1px; background: var(--line); margin: 0 10px; vertical-align: middle; }
+    .pill { background: var(--card); backdrop-filter: blur(8px); border: 1px solid var(--line); color: var(--text); padding: 5px 12px; border-radius: 99px; cursor: pointer; transition: 0.2s; }
+    .pill:hover { border-color: var(--text); transform: translateY(-1px); }
 
-    .track { display: flex; width: 600vw; height: 100vh; transition: transform 0.7s cubic-bezier(0.22,1,0.36,1); }
-    .slide { width: 100vw; height: 100vh; padding: 80px 10vw; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .grid { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1100px; gap: 40px; }
-    .title { font-size: clamp(50px, 7.5vw, 104px); font-weight: 600; line-height: 1; margin: 12px 0 24px; letter-spacing: -0.04em; }
+    /* 6 頁橫向軌道與進場動畫 */
+    .track { display: flex; width: 600vw; height: 100vh; transition: transform 0.75s cubic-bezier(0.22,1,0.36,1); }
+    .slide { width: 100vw; height: 100vh; padding: 80px 8vw; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .anim { opacity: 0; transform: translateY(20px); transition: 0.65s ease; }
+    .slide.active .anim { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; } .d2 { transition-delay: 0.18s; } .d3 { transition-delay: 0.28s; }
+
+    /* 版面與文字 */
+    .grid { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1120px; gap: 40px; }
+    .title { font-size: clamp(48px, 7vw, 98px); font-weight: 500; line-height: 0.98; margin: 12px 0 20px; letter-spacing: -0.04em; }
+    .sub-title { font-size: clamp(32px, 4.5vw, 56px); font-weight: 400; letter-spacing: -0.03em; margin: 6px 0 22px; }
     .accent { color: var(--accent); }
     .muted { color: var(--muted); }
-    .meta { display: flex; gap: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .bio-list p { font-size: 16px; line-height: 1.9; color: var(--text); }
+    .meta { display: flex; gap: 40px; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
 
-    .orbit { width: 320px; height: 320px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; animation: float 5s ease-in-out infinite; background: rgba(255,255,255,0.2); }
-    .orbit::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 30s linear infinite; pointer-events: none; }
-    .avatar { width: 250px; height: 250px; border-radius: 50%; border: 3px solid var(--card); background: var(--card) url('photo1.png') center/cover no-repeat; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+    /* 圓形頭像 (photo1.png) */
+    .orbit { width: 320px; height: 320px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; animation: float 5s ease-in-out infinite; background: rgba(255,255,255,0.18); backdrop-filter: blur(4px); }
+    .orbit::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 32s linear infinite; pointer-events: none; }
+    .avatar { width: 250px; height: 250px; border-radius: 50%; border: 3px solid var(--card); background: var(--card) url('photo1.png') center/cover no-repeat; box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
     .cap { position: absolute; bottom: -24px; right: 10px; color: var(--muted); }
 
-    .box { background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 12px; padding: 28px; width: 100%; max-width: 720px; }
-    .head { display: flex; justify-content: space-between; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--line); color: var(--muted); }
-    .box p { font-size: 17px; line-height: 2; }
-    .dark-bg { background: rgba(14,14,16,0.65); color: #f4f3ef; flex-direction: column; text-align: center; }
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 1000px; }
-    pre { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; overflow-x: auto; }
-    .item { display: flex; justify-content: space-between; align-items: center; padding: 18px 8px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; cursor: pointer; }
-    .item:first-of-type { border-top: 1px solid var(--line); }
+    /* 卡片與第 3 頁 Code / ZSH 雙欄設計 */
+    .box { background: var(--card); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; width: 100%; max-width: 740px; transition: 0.3s; }
+    .box:hover { border-color: var(--accent); }
+    .head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .code-wrap { width: 100%; max-width: 1120px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .code-lines { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.65; max-height: 230px; overflow-y: auto; transition: max-height 0.4s; }
+    .code-lines.expanded { max-height: 360px; }
+    .ln { color: var(--muted); display: inline-block; width: 24px; user-select: none; }
+    .kw { color: #b4697a; font-weight: 500; } .str { color: #5b8c7a; } .cm { color: var(--muted); font-style: italic; }
 
+    /* ZSH 互動終端機與技能表 */
+    .term-out { font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; height: 110px; overflow-y: auto; white-space: pre-wrap; margin-bottom: 8px; }
+    .term-in { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+    .term-in input { background: transparent; border: none; outline: none; color: var(--text); font-family: inherit; font-size: 12px; width: 100%; }
+    .cmd-chip { cursor: pointer; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; }
+    .cmd-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .stack-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); font-size: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+    /* 列表與引言頁 */
+    .dark-bg { background: rgba(14,14,16,0.72); backdrop-filter: blur(4px); color: #f4f3ef; flex-direction: column; text-align: center; }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 18px 10px; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; cursor: pointer; transition: 0.2s; }
+    .item:first-of-type { border-top: 1px solid var(--line); }
+    .item:hover { padding-left: 16px; background: rgba(255,255,255,0.06); }
+
+    /* 底部進度條 */
     .dots { display: flex; gap: 8px; }
     .dot { width: 18px; height: 4px; background: var(--line); cursor: pointer; transition: 0.3s; }
     .dot.active { width: 32px; background: var(--text); }
 
     @media (max-width: 860px) {
       .grid, .cols { flex-direction: column; grid-template-columns: 1fr; }
-      .orbit { width: 210px; height: 210px; }
-      .avatar { width: 165px; height: 165px; }
+      .orbit { width: 200px; height: 200px; }
+      .avatar { width: 155px; height: 155px; }
+      .slide { padding: 75px 20px; }
     }
   </style>
 </head>
 <body>
   <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
 
-  <section class="app">
-    <section class="entry" id="entry">
-      <p class="row mono"><span>1234NOOBBBB_</span><span>GITHUB PAGES READY</span></p>
+  <div class="app">
+    <!-- 入場畫面 -->
+    <div class="entry" id="entry">
+      <div class="row mono"><span>1234NOOBBBB_</span><span>SYSTEM INITIALIZED</span></div>
       <button type="button" class="enter-btn" id="enterBtn"><h2>ENTER</h2><span class="mono">CLICK TO INITIALIZE</span></button>
-      <p class="row mono"><span>PORTFOLIO VOL.01</span><span>[ 00 / 06 ]</span></p>
-    </section>
+      <div class="row mono"><span>PORTFOLIO VOL.01</span><span>[ 00 / 06 ]</span></div>
+    </div>
 
-    <section class="top">
-      <span class="mono"><strong>1234NOOBBBB_</strong> — VOL.01</span>
-      <p style="display:flex;gap:8px;">
+    <!-- 頂部導覽列 -->
+    <div class="top">
+      <div class="mono"><strong>1234NOOBBBB_</strong><span class="sep"></span><span class="muted">PORTFOLIO VOL.01</span></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="mono muted" id="clock">TPE 00:00:00</span>
         <button type="button" class="pill mono" id="musicBtn">MUSIC: OFF</button>
-        <button type="button" class="pill mono" id="themeBtn">DARK / LIGHT</button>
-      </p>
-    </section>
+        <button type="button" class="pill mono" id="themeBtn">◐</button>
+      </div>
+    </div>
 
-    <section class="track" id="track">
-      <section class="slide">
-        <section class="grid">
-          <section>
-            <p class="mono muted">CREATIVE DEVELOPER & DESIGNER</p>
+    <!-- 6 頁內容軌道 -->
+    <div class="track" id="track">
+      <!-- 01: HERO -->
+      <section class="slide active">
+        <div class="grid">
+          <div class="anim d1">
+            <p class="mono muted">(01) — CREATIVE DEVELOPER & GAMER</p>
             <h1 class="title">1234<br>NOOB<span class="accent">BBB_</span></h1>
-            <section class="meta">
-              <p><span class="mono muted">HOSTED ON</span><br><span class="mono">GITHUB PAGES</span></p>
-              <p><span class="mono muted">NAVIGATION</span><br><span class="mono">CLICK NEXT BELOW →</span></p>
-            </section>
-          </section>
-          <section class="orbit">
-            <p class="avatar"></p>
-            <span class="mono cap">FIG. 01 — AVATAR</span>
-          </section>
-        </section>
-      </section>
-
-      <section class="slide">
-        <section class="box">
-          <p class="head mono"><span>README.MD</span><span>ABOUT ME</span></p>
-          <p>你好，我是 <strong>1234NOOBBBB_</strong>。</p>
-          <p>喜歡玩遊戲和寫程式，專注於網頁前端設計、Discord 機器人開發以及 Roblox 創作。</p>
-          <p>相信「少即是多」，用乾淨俐落的程式碼打造有趣的互動體驗。</p>
-        </section>
-      </section>
-
-      <section class="slide dark-bg">
-        <p class="mono accent" style="margin-bottom:14px;">// INTERMISSION</p>
-        <h2 style="font-size:clamp(26px,4vw,48px);font-weight:400;max-width:780px;">"Code is like humor. When you have to explain it, it’s bad."</h2>
-        <p class="mono" style="color:#ccc;margin-top:20px;">CLICK NEXT TO CONTINUE →</p>
-      </section>
-
-      <section class="slide">
-        <section class="cols">
-          <section class="box">
-            <p class="head mono"><span>PROFILE.JSON</span><span>SKILLS</span></p>
-            <pre>{
-  "alias": "1234NOOBBBB_",
-  "discord": "carson212120",
-  "stack": ["HTML/CSS", "Discord.js", "Roblox Studio"]
-}</pre>
-          </section>
-          <section class="box">
-            <p class="head mono"><span>SYSTEM_LOG.TXT</span><span>STATUS</span></p>
-            <pre class="muted">> Initializing NOOB-OS v1.0...
-> Loading modules: [UI, MOTION, GITHUB]
-> Ready for next project.</pre>
-          </section>
-        </section>
-      </section>
-
-      <section class="slide">
-        <section class="box">
-          <p class="head mono"><span>SELECTED_PROJECTS</span><span>03 ITEMS</span></p>
-          <a class="item" href="https://github.com" target="_blank"><span><strong>01. Portfolio Vol.01</strong><br><span class="mono muted">GITHUB PAGES</span></span><span class="mono">GITHUB ↗</span></a>
-          <p class="item"><span><strong>02. Discord Moderation Bot</strong><br><span class="mono muted">DISCORD.JS</span></span><span class="mono">2026</span></p>
-          <p class="item"><span><strong>03. Roblox Game Mechanics</strong><br><span class="mono muted">LUA SCRIPTING</span></span><span class="mono">2026</span></p>
-        </section>
-      </section>
-
-      <section class="slide">
-        <section class="grid">
-          <section>
-            <p class="mono accent">GET IN TOUCH</p>
-            <h2 style="font-size:clamp(36px,5vw,60px);margin:12px 0;">LET'S BUILD<br>TOGETHER.</h2>
-            <p class="muted">歡迎到我的 GitHub 看看更多專案，或是透過 Discord 和我交流。</p>
-          </section>
-          <section class="box" style="max-width:480px;">
-            <a class="item" href="https://github.com" target="_blank"><span class="mono muted">GITHUB</span><span class="mono">@1234noobbbb ↗</span></a>
-            <p class="item"><span class="mono muted">DISCORD</span><span class="mono">carson212120</span></p>
-            <p class="item" id="topBtn"><span class="mono muted">NAVIGATION</span><span class="mono accent">BACK TO TOP ↺</span></p>
-          </section>
-        </section>
-      </section>
-    </section>
-
-    <section class="bot">
-      <span class="mono" id="num">01 / 06</span>
+            <div class="bio-list anim d2">
+              <p>(=^▽^=) 我喜歡編程</p>
+              <p>(≧ω≦)/ 我喜歡打遊戲</p>
+              <p>ヾ(@^▽^@)ノ 我最喜歡果然翁在所有寶可夢裏</p>
+            </div>
+            <div class="meta anim d3">
