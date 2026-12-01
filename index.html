@@ -33,7 +33,6 @@
       background-color: #f4f4f5;
     }
 
-    /* Animated GIF Background */
     .bg-gif {
       position: fixed;
       inset: 0;
@@ -55,7 +54,6 @@
       pointer-events: none;
     }
 
-    /* Grid Crosshairs */
     .grid-lines {
       position: fixed;
       inset: 0;
@@ -67,7 +65,6 @@
       background-size: 50vw 50vh;
     }
 
-    /* Click to Enter Overlay */
     #enter-screen {
       position: fixed;
       inset: 0;
@@ -134,7 +131,6 @@
       50% { transform: scale(1.02); }
     }
 
-    /* Top & Bottom Fixed HUD */
     .hud-top, .hud-bottom {
       position: fixed;
       left: 36px;
@@ -208,7 +204,6 @@
       transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Horizontal Track */
     #track {
       position: relative;
       z-index: 10;
@@ -229,7 +224,6 @@
       position: relative;
     }
 
-    /* Panel 1: Hero */
     .hero-grid {
       display: flex;
       align-items: center;
@@ -313,7 +307,6 @@
       50% { transform: translateY(-10px); }
     }
 
-    /* Panel 2: Readme */
     .section-center {
       width: 100%;
       max-width: 780px;
@@ -386,7 +379,6 @@
       border-top: 1px solid var(--border-light);
     }
 
-    /* Panel 3: Dark Interval */
     .panel-dark {
       background: #0d0d10;
       color: #f4f4f5;
@@ -412,7 +404,6 @@
       text-shadow: 0 0 40px rgba(244, 114, 182, 0.25);
     }
 
-    /* Panel 4: Selected Works */
     .works-layout {
       display: flex;
       align-items: center;
@@ -434,3 +425,13 @@
       padding: 24px;
       width: 100%;
       max-width: 520px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.05);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 55px rgba(244, 114, 182, 0.14);
+    }
+
+    .work-card-top {
