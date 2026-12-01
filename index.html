@@ -79,13 +79,13 @@
   </style>
 </head>
 <body>
-  <div id="yt-player" style="display:none;"></div>
+  <div id="yt-player" style="position:fixed; left:-9999px; top:-9999px;"></div>
   <script src="https://youtube.com"></script>
   <div class="bg-blur"></div>
 
   <div id="entry-screen">
     <div style="display:flex; justify-content:space-between;"><span class="mono">+ 1234NOOBBBB_</span><span class="mono">VOL.01 — 2026 +</span></div>
-    <div class="entry-center" onclick="enterSite()">
+    <div class="entry-center" id="enter-btn" onclick="enterSite()">
       <h2>click to enter</h2>
       <span class="mono" style="color:var(--muted);">a quiet little world</span>
       <span class="mono" style="color:var(--muted); margin-top:6px; font-size:10px;">♪ yoshi's island - flower garden</span>
@@ -97,7 +97,7 @@
     <div class="header-left"><span class="mono" style="font-weight:600;">1234NOOBBBB_</span><div class="line-sep"></div><span class="mono" style="color:var(--muted);">PORTFOLIO — VOL.01</span></div>
     <div class="header-right">
       <span class="mono" id="clock">HKG 00:00:00</span>
-      <button class="pill-btn mono" id="music-btn" onclick="toggleMusic()">♪ MUSIC: LOADING</button>
+      <button class="pill-btn mono" id="music-btn" onclick="toggleMusic()">♪ MUSIC: READY</button>
       <button class="pill-btn mono" onclick="toggleTheme()">◐</button>
     </div>
   </header>
@@ -109,4 +109,3 @@
           <span class="mono anim-item delay-1" style="display:block; color:var(--muted);">(01) ——— INDEX / IDENTITY</span>
           <h1 class="hero-title anim-item delay-2">1234noobbb<span>b</span></h1>
           <p class="anim-item delay-3" style="font-size:16px; color:var(--muted);"><strong style="color:var(--text);">• 1234noobbbb_</strong> &nbsp; gamer, code creator &amp; digital creator.</p>
-          <div class="meta-row anim-item delay-4">
